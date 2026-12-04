@@ -125,16 +125,6 @@ content:
               - name: az
                 label: Azərbaycanca
                 type: string
-          - name: s_news_p
-            label: "Xəbərlər bölməsinin alt mətni"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: az
-                label: Azərbaycanca
-                type: string
           - name: b_ig
             label: "Instagram düyməsinin yazısı"
             type: object
