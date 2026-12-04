@@ -1,0 +1,613 @@
+# Pages CMS configuration: https://pagescms.org/docs/
+# Edit the site at https://app.pagescms.org (sign in with GitHub).
+
+media:
+  input: public/images
+  output: /images
+  categories: [image]
+
+content:
+  - name: homepage
+    label: "Ana səhifə"
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - name: portrait
+        label: "Portret şəkli"
+        type: image
+        description: "Şaquli (4:5) foto ən yaxşı görünür."
+      - name: linkedin
+        label: "LinkedIn linki"
+        type: string
+      - name: email
+        label: "E-poçt"
+        type: string
+      - name: texts
+        label: "Başlıqlar və mətnlər"
+        type: object
+        fields:
+          - name: role
+            label: "Vəzifə (adın altında)"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: org
+            label: "Şirkət | bölmə"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: where
+            label: "Şəhər, ölkə"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: lead
+            label: "Qısa təqdimat mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: s_proj
+            label: "Layihələr bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_proj_p
+            label: "Layihələr bölməsinin alt mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: more
+            label: "\"Daha çox\" düyməsi"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: less
+            label: "\"Daha az\" düyməsi"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_exp
+            label: "Karyera bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_exp_p
+            label: "Karyera bölməsinin alt mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: s_board
+            label: "İdarə heyəti bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_board_p
+            label: "İdarə heyəti bölməsinin alt mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: t_cur
+            label: "\"Hazırkı\" tab adı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: t_prev
+            label: "\"Əvvəlki\" tab adı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_mem
+            label: "Üzvlüklər bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_mem_p
+            label: "Üzvlüklər bölməsinin alt mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_edu
+            label: "Təhsil bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: langs
+            label: "Dillər sətri"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: s_c
+            label: "Əlaqə bölməsinin başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: c_text
+            label: "Əlaqə bölməsinin mətni"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: b_li
+            label: "LinkedIn düyməsinin yazısı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: foot
+            label: "Footer: müəllif hüququ"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: foot2
+            label: "Footer: şəhər"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: top
+            label: "\"Yuxarı qayıt\" düyməsi"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: langLbl
+            label: "Dil düyməsinin yazısı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: title
+            label: "Brauzer tab başlığı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+      - name: stats
+        label: "Rəqəmlər zolağı"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{value} {fields.label.az}"
+        fields:
+          - name: value
+            label: "Rəqəm (məs. 15+)"
+            type: string
+          - name: label
+            label: "Yazı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+      - name: projects
+        label: "Seçilmiş layihələr"
+        description: "İlk 4 layihə əvvəlcə görünür, qalanları 'Daha çox' ilə açılır."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {fields.title.az}"
+        fields:
+          - name: title
+            label: "Başlıq"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: tag
+            label: "Etiket"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: date
+            label: "Tarix"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: meta
+            label: "Şirkət | yer"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: text
+            label: "Təsvir"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+      - name: jobs
+        label: "Peşəkar karyera"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {fields.title.az} ({org})"
+        fields:
+          - name: badge
+            label: "Loqo hərfləri (məs. AH)"
+            type: string
+          - name: title
+            label: "Vəzifə"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: org
+            label: "Şirkət"
+            type: string
+          - name: date
+            label: "Tarix"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: location
+            label: "Yer"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: text
+            label: "Təsvir"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: bullets
+            label: "Əsas nailiyyətlər (maddələr)"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                list: true
+              - name: az
+                label: Azərbaycanca
+                type: string
+                list: true
+      - name: boards_current
+        label: "İdarə heyəti: hazırkı"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.org.az}"
+        fields:
+          - name: title
+            label: "Vəzifə"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: org
+            label: "Təşkilat"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: tag
+            label: "Etiket"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: date
+            label: "Tarix"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+      - name: boards_previous
+        label: "İdarə heyəti: əvvəlki"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.org.az}"
+        fields:
+          - name: title
+            label: "Vəzifə"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: org
+            label: "Təşkilat"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: tag
+            label: "Etiket"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: date
+            label: "Tarix"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+      - name: memberships
+        label: "Üzvlüklər"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title.az}"
+        fields:
+          - name: title
+            label: "Təşkilat"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: text
+            label: "Rol / təsvir"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: az
+                label: Azərbaycanca
+                type: text
+          - name: tag
+            label: "Etiket"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: date
+            label: "Tarix"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+      - name: education
+        label: "Təhsil"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title.az}"
+        fields:
+          - name: badge
+            label: "Loqo hərfləri"
+            type: string
+          - name: title
+            label: "Təhsil müəssisəsi"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: degree
+            label: "Dərəcə / proqram"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
+          - name: years
+            label: "İllər"
+            type: string
