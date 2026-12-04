@@ -2,7 +2,8 @@
   "portrait": "/images/rafig-shahverdiyev-corporate-relations-pr.jpeg",
   "linkedin": "https://www.linkedin.com/in/rafigshahverdiyev",
   "email": "rafiqsv@yahoo.com",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/rafiq.shahverdiyev/",
+  "news_feed": "https://feeds.behold.so/mLzicDVN6XIOhj7OegdW",
   "texts": {
     "role": {
       "en": "Head of Corporate Relations",
@@ -39,6 +40,10 @@
     "b_ig": {
       "en": "Follow on Instagram",
       "az": "Instagram-da izləyin"
+    },
+    "b_igpost": {
+      "en": "View on Instagram",
+      "az": "Instagram-da bax"
     },
     "more": {
       "en": "Show more",
@@ -321,7 +326,6 @@
       }
     }
   ],
-  "news": [],
   "boards_current": [
     {
       "title": {
