@@ -9,10 +9,12 @@ site.stats.forEach((s, i) => { T.en['n' + (i + 1)] = s.label.en; T.az['n' + (i +
 const EN = T.en;
 const list = (a) => a || [];
 const PROJ = list(site.projects).map((x) => ({ tag: x.tag, dt: x.date, t: x.title, m: x.meta, d: x.text }));
-const JOBS = list(site.jobs).map((x) => ({ b: x.badge, dt: x.date, t: x.title, o: x.org, l: x.location, d: x.text, u: { en: list(x.bullets && x.bullets.en), az: list(x.bullets && x.bullets.az) } }));
 const board = (x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.org });
 const BOARDS = { cur: list(site.boards_current).map(board), prev: list(site.boards_previous).map(board) };
 const MEM = list(site.memberships).map((x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.text }));
+const NEWS = list(site.news).filter((n) => n && n.url).map((n) => ({ url: String(n.url).trim().split('?')[0] }));
+const DEF = { s_news: ['News', 'Xəbərlər'], s_news_p: ['Latest updates from Instagram', 'Instagram-dan son yeniliklər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'] };
+for (const [k, [en, az]] of Object.entries(DEF)) { if (!T.en[k]) T.en[k] = en; if (!T.az[k]) T.az[k] = az; }
 const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degree, y: x.years }));
 ---
 <!DOCTYPE html>
@@ -98,7 +100,11 @@ section{padding:clamp(60px,8vw,100px) 0}
 .morebtn{display:flex;justify-content:center;margin-top:34px}
 .morebtn button{all:unset;cursor:pointer;padding:12px 24px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500}
 
-/* journey */
+/* news */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;align-items:start;justify-items:center}
+.igrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:540px!important}
+.igbtn{padding:12px 24px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+/* cards with bullets */
 .jobs{display:grid;gap:26px}
 .badge{width:64px;height:64px;border-radius:14px;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:26px;flex:none}
 .jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
@@ -191,12 +197,19 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="journey">
+{NEWS.length > 0 && (
+<section id="news">
   <div class="wrap">
-    <div class="sh reveal"><h2 data-i="s_exp">{EN.s_exp}</h2><p data-i="s_exp_p">{EN.s_exp_p}</p></div>
-    <div class="jobs" id="jobList"></div>
+    <div class="sh reveal"><h2 data-i="s_news">{EN.s_news}</h2><p data-i="s_news_p">{EN.s_news_p}</p></div>
+    <div class="igrid">
+      {NEWS.map((n) => (
+        <blockquote class="instagram-media" data-instgrm-permalink={n.url} data-instgrm-version="14"><a href={n.url} target="_blank" rel="noopener">Instagram</a></blockquote>
+      ))}
+    </div>
+    {site.instagram && (<div class="morebtn"><a class="igbtn" href={site.instagram} target="_blank" rel="noopener" data-i="b_ig">{EN.b_ig}</a></div>)}
   </div>
 </section>
+)}
 
 <section class="soft" id="boards">
   <div class="wrap">
@@ -244,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <div class="totop"><a href="#top"><span aria-hidden="true">↑</span> <span data-i="top">{EN.top}</span></a></div>
 </footer>
 
-<script is:inline define:vars={{ T, PROJ, JOBS, BOARDS, MEM, EDU }}>
+<script is:inline define:vars={{ T, PROJ, BOARDS, MEM, EDU }}>
 var lang="en",tab="cur",showAll=false;
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -256,10 +269,6 @@ function render(){
   var list=showAll?PROJ:PROJ.slice(0,4),h="";
   list.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.m[lang])+'</p><p class="txt">'+esc(x.d[lang])+'</p></article>'});
   $("projList").innerHTML=h;$("moreBtn").textContent=showAll?L.less:L.more;
-  h="";
-  JOBS.forEach(function(x){var u="";x.u[lang].forEach(function(b){u+="<li>"+esc(b)+"</li>"});
-   h+='<article class="card"><div class="jhead"><div class="badge">'+x.b+'</div><span class="tag">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.o)+'</p><p class="loc">'+esc(x.l[lang])+'</p><p class="txt">'+esc(x.d[lang])+'</p>'+(u?"<ul>"+u+"</ul>":"")+'</article>'});
-  $("jobList").innerHTML=h;
   h="";
   BOARDS[tab].forEach(function(x){h+='<article class="card bcard"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.o[lang])+'</p></article>'});
   $("boardList").innerHTML=h;
@@ -280,5 +289,6 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
 })();
 </script>
+{NEWS.length > 0 && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
 </body>
 </html>
