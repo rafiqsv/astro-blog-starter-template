@@ -13,7 +13,7 @@ const board = (x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.org });
 const BOARDS = { cur: list(site.boards_current).map(board), prev: list(site.boards_previous).map(board) };
 const MEM = list(site.memberships).map((x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.text }));
 const FEED = site.news_feed || '';
-const DEF = { s_news: ['News', 'Xəbərlər'], s_news_p: ['Latest updates from Instagram', 'Instagram-dan son yeniliklər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'], b_igpost: ['View on Instagram', 'Instagram-da bax'] };
+const DEF = { s_news: ['News', 'Xəbərlər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'], b_igpost: ['View on Instagram', 'Instagram-da bax'] };
 for (const [k, [en, az]] of Object.entries(DEF)) { if (!T.en[k]) T.en[k] = en; if (!T.az[k]) T.az[k] = az; }
 const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degree, y: x.years }));
 ---
@@ -205,15 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="news" hidden>
-  <div class="wrap">
-    <div class="sh reveal"><h2 data-i="s_news">{EN.s_news}</h2><p data-i="s_news_p">{EN.s_news_p}</p></div>
-    <div class="ngrid" id="newsList"></div>
-    {site.instagram && (<div class="morebtn"><a class="igbtn" href={site.instagram} target="_blank" rel="noopener" data-i="b_ig">{EN.b_ig}</a></div>)}
-  </div>
-</section>
-
-<section class="soft" id="boards">
+<section id="boards">
   <div class="wrap">
     <div class="sh reveal"><h2 data-i="s_board">{EN.s_board}</h2><p data-i="s_board_p">{EN.s_board_p}</p></div>
     <div class="tabs" role="tablist">
@@ -224,18 +216,26 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-<section id="memberships">
+<section class="soft" id="memberships">
   <div class="wrap">
     <div class="sh reveal"><h2 data-i="s_mem">{EN.s_mem}</h2><p data-i="s_mem_p">{EN.s_mem_p}</p></div>
     <div class="grid2" id="memList"></div>
   </div>
 </section>
 
-<section class="soft" id="education">
+<section id="education">
   <div class="wrap">
     <div class="sh reveal"><h2 data-i="s_edu">{EN.s_edu}</h2></div>
     <div class="edu" id="eduList"></div>
     <p class="langs" data-i="langs">{EN.langs}</p>
+  </div>
+</section>
+
+<section class="soft" id="news" hidden>
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_news">{EN.s_news}</h2></div>
+    <div class="ngrid" id="newsList"></div>
+    {site.instagram && (<div class="morebtn"><a class="igbtn" href={site.instagram} target="_blank" rel="noopener" data-i="b_ig">{EN.b_ig}</a></div>)}
   </div>
 </section>
 
