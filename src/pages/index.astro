@@ -12,8 +12,8 @@ const PROJ = list(site.projects).map((x) => ({ tag: x.tag, dt: x.date, t: x.titl
 const board = (x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.org });
 const BOARDS = { cur: list(site.boards_current).map(board), prev: list(site.boards_previous).map(board) };
 const MEM = list(site.memberships).map((x) => ({ tag: x.tag, dt: x.date, t: x.title, o: x.text }));
-const NEWS = list(site.news).filter((n) => n && n.url).map((n) => ({ url: String(n.url).trim().split('?')[0] }));
-const DEF = { s_news: ['News', 'Xəbərlər'], s_news_p: ['Latest updates from Instagram', 'Instagram-dan son yeniliklər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'] };
+const FEED = site.news_feed || '';
+const DEF = { s_news: ['News', 'Xəbərlər'], s_news_p: ['Latest updates from Instagram', 'Instagram-dan son yeniliklər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'], b_igpost: ['View on Instagram', 'Instagram-da bax'] };
 for (const [k, [en, az]] of Object.entries(DEF)) { if (!T.en[k]) T.en[k] = en; if (!T.az[k]) T.az[k] = az; }
 const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degree, y: x.years }));
 ---
@@ -101,8 +101,16 @@ section{padding:clamp(60px,8vw,100px) 0}
 .morebtn button{all:unset;cursor:pointer;padding:12px 24px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500}
 
 /* news */
-.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;align-items:start;justify-items:center}
-.igrid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:540px!important}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media(max-width:900px){.ngrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ngrid{grid-template-columns:1fr}}
+.ncard{display:flex;flex-direction:column;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(15,27,45,.07);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(15,27,45,.12)}
+.nimg{position:relative;aspect-ratio:1/1;background:var(--pill);overflow:hidden}
+.nimg img{width:100%;height:100%;object-fit:cover;display:block}
+.nbody{display:flex;flex-direction:column;gap:10px;flex:1;padding:20px 22px 22px}
+.nbody p{margin:0;font-size:14.5px;line-height:1.6;color:#4A5563;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.nlink{margin-top:auto;font-size:13.5px;font-weight:500;color:var(--navy)}
 .igbtn{padding:12px 24px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500;text-decoration:none}
 /* cards with bullets */
 .jobs{display:grid;gap:26px}
@@ -197,19 +205,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
-{NEWS.length > 0 && (
-<section id="news">
+<section id="news" hidden>
   <div class="wrap">
     <div class="sh reveal"><h2 data-i="s_news">{EN.s_news}</h2><p data-i="s_news_p">{EN.s_news_p}</p></div>
-    <div class="igrid">
-      {NEWS.map((n) => (
-        <blockquote class="instagram-media" data-instgrm-permalink={n.url} data-instgrm-version="14"><a href={n.url} target="_blank" rel="noopener">Instagram</a></blockquote>
-      ))}
-    </div>
+    <div class="ngrid" id="newsList"></div>
     {site.instagram && (<div class="morebtn"><a class="igbtn" href={site.instagram} target="_blank" rel="noopener" data-i="b_ig">{EN.b_ig}</a></div>)}
   </div>
 </section>
-)}
 
 <section class="soft" id="boards">
   <div class="wrap">
@@ -279,6 +281,7 @@ function render(){
   h="";
   EDU.forEach(function(x){h+='<div class="erow"><div class="badge" style="font-size:'+(x.b.length>3?17:24)+'px">'+x.b+'</div><div><h3>'+esc(x.t[lang])+'</h3><p class="d">'+esc(x.d[lang])+'</p><p class="d">'+x.y+'</p></div></div>'});
   $("eduList").innerHTML=h;
+  if(window.renderNews)window.renderNews(lang);
 }
 $("langBtn").addEventListener("click",function(){lang=lang==="en"?"az":"en";try{localStorage.setItem("rs_lang",lang)}catch(e){}render()});
 $("moreBtn").addEventListener("click",function(){showAll=!showAll;render()});
@@ -289,6 +292,44 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("
   document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
 })();
 </script>
-{NEWS.length > 0 && <script is:inline async src="https://www.instagram.com/embed.js"></script>}
+<script is:inline define:vars={{ FEED, T }}>
+(function(){
+  if(!FEED)return;
+  var posts=null;
+  var MAZ=["yanvar","fevral","mart","aprel","may","iyun","iyul","avqust","sentyabr","oktyabr","noyabr","dekabr"];
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function part(c,lang){
+    c=c||"";var en=c,az=c,i=c.indexOf("\uD83C\uDDE6\uD83C\uDDFF");
+    if(i>0){en=c.slice(0,i);az=c.slice(i)}
+    else{var m=c.split(/\n\s*[\u2014\u2013-]{1,3}\s*\n/);if(m.length>1){en=m[0];az=m.slice(1).join("\n")}}
+    var t=(lang==="az"?az:en).replace(/\uD83C\uDDEC\uD83C\uDDE7|\uD83C\uDDE6\uD83C\uDDFF/g,"");
+    t=t.split("\n").filter(function(l){return !/^\s*([@#][^\s]+\s*)+$/.test(l)}).join("\n");
+    return t.replace(/\n\s*[\u2014\u2013-]{1,3}\s*$/,"").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  function day(ts,lang){
+    var d=new Date(ts);if(isNaN(d))return "";
+    if(lang==="az")return d.getDate()+" "+MAZ[d.getMonth()]+" "+d.getFullYear();
+    return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  }
+  window.renderNews=function(lang){
+    if(!posts)return;var L=T[lang]||T.en,h="";
+    posts.forEach(function(p){
+      var img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl||"";
+      var txt=part(p.caption,lang);
+      h+='<a class="ncard" href="'+esc(p.permalink)+'" target="_blank" rel="noopener">'+
+        '<div class="nimg"><img src="'+esc(img)+'" alt="'+esc(txt.slice(0,120))+'" loading="lazy"></div>'+
+        '<div class="nbody"><span class="date">'+esc(day(p.timestamp,lang))+'</span><p>'+esc(txt)+'</p>'+
+        '<span class="nlink">'+esc(L.b_igpost)+' \u2192</span></div></a>';
+    });
+    document.getElementById("newsList").innerHTML=h;
+  };
+  fetch(FEED).then(function(r){return r.json()}).then(function(j){
+    posts=(j.posts||[]).filter(function(p){return p&&p.permalink}).slice(0,6);
+    if(!posts.length)return;
+    document.getElementById("news").hidden=false;
+    window.renderNews(document.documentElement.lang==="az"?"az":"en");
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
