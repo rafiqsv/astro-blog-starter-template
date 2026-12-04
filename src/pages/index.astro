@@ -1,50 +1,365 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+// Personal page for Rafig Shahverdiyev
 ---
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0F1B2D">
+<title>Rafig Shahverdiyev | Chief of Staff and Principal Advisor</title>
+<meta name="description" content="Rafig Shahverdiyev. Chief of Staff and Principal Advisor to Chairman and Board. Baku, Azerbaijan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style is:global>
+:root{
+  --navy:#0F1B2D;--navy2:#16263D;--navy3:#1E3350;
+  --gold:#DD9A3C;--gold2:#E9B66A;
+  --paper:#F9F7F1;--card:#FFFFFF;--ink:#262626;--muted:#64707D;--line:#E7E2D6;--pill:#EEF1F5;
+  --disp:'Italiana',Georgia,serif;--sans:'Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --max:1120px;--pad:clamp(18px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:1.15}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% 0%,#1E3350 0%,transparent 60%),linear-gradient(180deg,#0F1B2D,#132238);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(56px,9vw,110px);padding-bottom:clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(48px,8vw,96px);letter-spacing:.01em}
+.role{display:inline-block;margin-top:18px;font-size:clamp(19px,2.3vw,25px);font-weight:500;color:var(--gold);padding-bottom:6px;border-bottom:2px solid var(--gold)}
+.org{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:500;font-size:17px}
+.org svg{flex:none}
+.where{margin-top:12px;color:#CBD5E1;font-size:16px}
+.lead{margin-top:20px;color:#E2E8F0;font-size:17px;max-width:560px}
+.acts{display:flex;align-items:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pillbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);font-size:14px;font-weight:500;color:#fff}
+.pillbtn:hover{background:rgba(255,255,255,.12)}
+.circ{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+.circ:hover{background:rgba(255,255,255,.14)}
+.sep{width:1px;height:26px;background:rgba(255,255,255,.2)}
+.portrait{justify-self:end;width:100%;max-width:400px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(160deg,#22395A,#132238);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .mono{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:var(--disp);font-size:120px;color:var(--gold2)}
+.portrait.nophoto img{display:none}.portrait.nophoto .mono{display:flex}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.portrait{justify-self:start;max-width:280px;order:-1}}
+
+/* numbers */
+.nums{background:var(--navy2);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.nums .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.num{padding:26px 16px;border-left:1px solid rgba(255,255,255,.1)}
+.num:first-child{border-left:0}
+.num b{display:block;font-family:var(--disp);font-size:40px;font-weight:400;color:var(--gold2);line-height:1}
+.num span{display:block;margin-top:8px;font-size:13px;color:#CBD5E1;line-height:1.45}
+@media(max-width:600px){.num{border-left:0;border-top:1px solid rgba(255,255,255,.1)}.num:first-child{border-top:0}}
+
+/* sections */
+section{padding:clamp(60px,8vw,100px) 0}
+.sh{text-align:center;margin-bottom:clamp(32px,5vw,54px)}
+.sh h2{font-size:clamp(36px,5.5vw,58px);color:var(--navy)}
+.sh p{margin:12px auto 0;max-width:640px;color:var(--muted);font-size:17px;font-weight:300}
+.soft{background:linear-gradient(180deg,#F3F5F8,#F9F7F1)}
+
+/* cards */
+.card{position:relative;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(15,27,45,.07);padding:30px 30px 28px;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#5B6B7E,var(--gold2) 50%,#5B6B7E)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--pill);font-size:12px;font-weight:500;color:#3B4756}
+.date{font-size:14px;color:var(--muted)}
+.card h3{font-size:clamp(24px,2.6vw,30px);color:var(--navy)}
+.meta{margin-top:10px;font-weight:700;color:#4A5563;font-size:15px}
+.loc{margin-top:6px;color:var(--muted);font-size:14px}
+.card p.txt{margin-top:14px;color:#4A5563;font-size:15.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.more{display:block;margin:30px auto 0;all:unset}
+.morebtn{display:flex;justify-content:center;margin-top:34px}
+.morebtn button{all:unset;cursor:pointer;padding:12px 24px;border-radius:10px;background:var(--navy);color:#fff;font-size:14px;font-weight:500}
+
+/* journey */
+.jobs{display:grid;gap:26px}
+.badge{width:64px;height:64px;border-radius:14px;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:26px;flex:none}
+.jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.card ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.card li{position:relative;padding-left:22px;font-size:15.5px;color:#3B4756}
+.card li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+/* boards */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:30px}
+.tabs button{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:500;color:var(--navy);border:1px solid var(--line);background:#fff}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bcard h3{font-size:24px}
+
+/* education */
+.edu{max-width:900px;margin:0 auto}
+.erow{display:flex;gap:26px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.erow:last-child{border-bottom:0}
+.erow h3{font-size:26px;color:var(--navy)}
+.erow .d{color:var(--muted);font-size:15px;margin-top:4px}
+.langs{text-align:center;margin-top:26px;color:var(--muted);font-size:15px}
+
+/* contact + footer */
+.contact{background:linear-gradient(180deg,#132238,#0F1B2D);color:#fff;text-align:center}
+.contact .sh h2{color:#fff}
+.contact .sh p{color:#CBD5E1}
+.cbtns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cbtns a{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px}
+.gold{background:var(--gold);color:#0F1B2D}
+.gold:hover{background:var(--gold2)}
+.ghost{border:1px solid rgba(255,255,255,.3);color:#fff}
+.ghost:hover{background:rgba(255,255,255,.08)}
+footer{background:#0B1524;color:#94A3B8;font-size:14px;padding:34px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.line{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto 18px}
+.totop{display:flex;justify-content:center}
+.totop a{display:inline-flex;gap:8px;align-items:center;padding:10px 20px;border-radius:999px;background:#16263D;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.noanim .reveal{transition:none}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Rafig Shahverdiyev</h1>
+      <p class="role" data-i="role">Chief of Staff and Principal Advisor</p>
+      <p class="org">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#E9B66A" stroke-width="1.4" fill="none"><circle cx="16" cy="16" r="5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6M6 6l4.2 4.2M21.8 21.8L26 26M26 6l-4.2 4.2M10.2 21.8L6 26"/></g></svg>
+        <span data-i="org">Azersun Holding | Corporate Relations</span>
+      </p>
+      <p class="where" data-i="where">Baku, Azerbaijan</p>
+      <p class="lead" data-i="lead">Fifteen years in corporate communications, stakeholder relations and executive leadership. Six years running the Chairman's Office of one of Azerbaijan's largest conglomerates.</p>
+      <div class="acts">
+        <button class="pillbtn" type="button" id="langBtn" aria-label="Change language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span id="langLbl">AZ Azərbaycan</span>
+        </button>
+        <span class="sep"></span>
+        <a class="circ" href="https://www.linkedin.com/in/rafigshahverdiyev" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg>
+        </a>
+        <span class="sep"></span>
+        <a class="circ" href="mailto:rafiqsv@yahoo.com" aria-label="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="portrait" id="portrait">
+      <img src="/portrait.jpg" alt="Rafig Shahverdiyev" onerror="document.getElementById('portrait').classList.add('nophoto')">
+      <div class="mono" aria-hidden="true">RS</div>
+    </div>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap">
+    <div class="num"><b>6+</b><span data-i="n1">years leading the Chairman's Office</span></div>
+    <div class="num"><b>15+</b><span data-i="n2">years in communications and leadership</span></div>
+    <div class="num"><b>20</b><span data-i="n3">people in the Corporate Relations directorate</span></div>
+    <div class="num"><b>80-100</b><span data-i="n4">events organized every year</span></div>
+    <div class="num"><b>5</b><span data-i="n5">state ceremonies attended by the President</span></div>
+  </div>
+</div>
+
+<main>
+<section class="soft" id="projects">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_proj">Selected Projects</h2><p data-i="s_proj_p">State ceremonies, international platforms and businesses built from the ground up</p></div>
+    <div class="grid2" id="projList"></div>
+    <div class="morebtn"><button type="button" id="moreBtn" data-i="more">Show more</button></div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_exp">Professional Journey</h2><p data-i="s_exp_p">More than 15 years in corporate relations, executive office leadership and operations</p></div>
+    <div class="jobs" id="jobList"></div>
+  </div>
+</section>
+
+<section class="soft" id="boards">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_board">Board Positions</h2><p data-i="s_board_p">Governance, audit and advisory roles</p></div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="cur" data-i="t_cur">Current</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="prev" data-i="t_prev">Previous</button>
+    </div>
+    <div class="grid2" id="boardList"></div>
+  </div>
+</section>
+
+<section id="memberships">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_mem">Memberships and Engagement</h2><p data-i="s_mem_p">International forums, professional communities and public sector councils</p></div>
+    <div class="grid2" id="memList"></div>
+  </div>
+</section>
+
+<section class="soft" id="education">
+  <div class="wrap">
+    <div class="sh reveal"><h2 data-i="s_edu">Education</h2></div>
+    <div class="edu" id="eduList"></div>
+    <p class="langs" data-i="langs">Languages: English, Azerbaijani, Russian, Turkish</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sh"><h2 data-i="s_c">Get in Touch</h2><p data-i="c_text">For confidential conversations about Chief of Staff and advisory roles, write to me directly. I reply personally.</p></div>
+    <div class="cbtns">
+      <a class="gold" href="https://www.linkedin.com/in/rafigshahverdiyev" target="_blank" rel="noopener" data-i="b_li">View LinkedIn profile</a>
+      <a class="ghost" href="mailto:rafiqsv@yahoo.com">rafiqsv@yahoo.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i="foot">© 2026 Rafig Shahverdiyev. All rights reserved.</span>
+    <span data-i="foot2">Baku, Azerbaijan</span>
+  </div>
+  <div class="line"></div>
+  <div class="totop"><a href="#top"><span aria-hidden="true">↑</span> <span data-i="top">Back to top</span></a></div>
+</footer>
+
+<script is:inline>
+var T={
+en:{role:"Chief of Staff and Principal Advisor",org:"Azersun Holding | Corporate Relations",where:"Baku, Azerbaijan",
+ lead:"Fifteen years in corporate communications, stakeholder relations and executive leadership. Six years running the Chairman's Office of one of Azerbaijan's largest conglomerates.",
+ n1:"years leading the Chairman's Office",n2:"years in communications and leadership",n3:"people in the Corporate Relations directorate",n4:"events organized every year",n5:"state ceremonies attended by the President",
+ s_proj:"Selected Projects",s_proj_p:"State ceremonies, international platforms and businesses built from the ground up",more:"Show more",less:"Show less",
+ s_exp:"Professional Journey",s_exp_p:"More than 15 years in corporate relations, executive office leadership and operations",
+ s_board:"Board Positions",s_board_p:"Governance, audit and advisory roles",t_cur:"Current",t_prev:"Previous",
+ s_mem:"Memberships and Engagement",s_mem_p:"International forums, professional communities and public sector councils",
+ s_edu:"Education",langs:"Languages: English, Azerbaijani, Russian, Turkish",
+ s_c:"Get in Touch",c_text:"For confidential conversations about Chief of Staff and advisory roles, write to me directly. I reply personally.",
+ b_li:"View LinkedIn profile",foot:"© 2026 Rafig Shahverdiyev. All rights reserved.",foot2:"Baku, Azerbaijan",top:"Back to top",
+ langLbl:"AZ Azərbaycan",title:"Rafig Shahverdiyev | Chief of Staff and Principal Advisor"},
+az:{role:"Chief of Staff və baş müşavir",org:"Azersun Holding | Korporativ Əlaqələr",where:"Bakı, Azərbaycan",
+ lead:"Korporativ kommunikasiya, tərəfdaş əlaqələri və icraçı rəhbərlik sahəsində on beş illik təcrübə. Azərbaycanın ən böyük konqlomeratlarından birində altı il Sədr Ofisinə rəhbərlik.",
+ n1:"il Sədr Ofisinə rəhbərlik",n2:"il kommunikasiya və rəhbərlik təcrübəsi",n3:"nəfər Korporativ Əlaqələr direktorluğunda",n4:"tədbir hər il təşkil olunur",n5:"Prezidentin iştirak etdiyi dövlət mərasimi",
+ s_proj:"Seçilmiş Layihələr",s_proj_p:"Dövlət mərasimləri, beynəlxalq platformalar və sıfırdan qurulan bizneslər",more:"Daha çox",less:"Daha az",
+ s_exp:"Peşəkar Səyahət",s_exp_p:"Korporativ əlaqələr, icra ofisinə rəhbərlik və əməliyyatlar sahəsində 15 ildən çox təcrübə",
+ s_board:"İdarə Heyəti Vəzifələri",s_board_p:"İdarəetmə, audit və məsləhət vəzifələri",t_cur:"Hazırkı",t_prev:"Əvvəlki",
+ s_mem:"Üzvlüklər və Əməkdaşlıq",s_mem_p:"Beynəlxalq forumlar, peşəkar icmalar və dövlət sektoru şuraları",
+ s_edu:"Təhsil",langs:"Dillər: ingilis, azərbaycan, rus, türk",
+ s_c:"Əlaqə",c_text:"Chief of Staff və məsləhətçi vəzifələr üzrə məxfi söhbət üçün birbaşa mənə yazın. Şəxsən cavab verirəm.",
+ b_li:"LinkedIn profilinə bax",foot:"© 2026 Rafig Shahverdiyev. Bütün hüquqlar qorunur.",foot2:"Bakı, Azərbaycan",top:"Yuxarı qayıt",
+ langLbl:"EN English",title:"Rafig Shahverdiyev | Chief of Staff və baş müşavir"}};
+
+var PROJ=[
+ {tag:{en:"International",az:"Beynəlxalq"},dt:{en:"Nov 2026",az:"Noyabr 2026"},t:{en:"COP31 Azerbaijan Pavilion",az:"COP31 Azərbaycan pavilyonu"},m:{en:"Azersun Holding | Antalya, Türkiye",az:"Azersun Holding | Antalya, Türkiyə"},
+  d:{en:"Led Azersun's participation at the UN climate conference: concept, guest hosting and communications.",az:"BMT iqlim konfransında Azersun-un iştirakına rəhbərlik: konsepsiya, qonaq qəbulu və kommunikasiya."}},
+ {tag:{en:"State ceremony",az:"Dövlət mərasimi"},dt:{en:"6 Nov 2026",az:"6 noyabr 2026"},t:{en:"Opening of the Sunbeverage plant",az:"Sunbeverage zavodunun açılışı"},m:{en:"Azersun Holding | Jabrayil",az:"Azersun Holding | Cəbrayıl"},
+  d:{en:"Led corporate relations for the state ceremony attended by President Ilham Aliyev. AZN 70 million investment and 300 permanent jobs.",az:"Prezident İlham Əliyevin iştirak etdiyi dövlət mərasimi üzrə korporativ əlaqələrə rəhbərlik. 70 milyon AZN investisiya, 300 daimi iş yeri."}},
+ {tag:{en:"CSR",az:"KSM"},dt:{en:"Dec 2025 to present",az:"Dekabr 2025 - hazırda"},t:{en:"WikiSun",az:"WikiSun"},m:{en:"Azersun Holding",az:"Azersun Holding"},
+  d:{en:"Initiative to grow Azerbaijani-language content on Wikipedia. Employees contributed nearly 5,000 articles, and about 30 media representatives were trained to create content with AI tools.",az:"Vikipediyada Azərbaycan dilində məzmunu artırmaq təşəbbüsü. İşçilər təxminən 5000 məqalə yazıb, 30-a yaxın media nümayəndəsi süni intellekt alətləri ilə məzmun yaratmağa təlim keçib."}},
+ {tag:{en:"State ceremony",az:"Dövlət mərasimi"},dt:{en:"Oct 2025",az:"Oktyabr 2025"},t:{en:"Opening of Promalt LLC",az:"Promalt MMC-nin açılışı"},m:{en:"Azersun Holding | Imishli",az:"Azersun Holding | İmişli"},
+  d:{en:"Led corporate relations for the state ceremony attended by President Ilham Aliyev: protocol, programme and media. AZN 33.2 million investment, 47 jobs.",az:"Prezident İlham Əliyevin iştirak etdiyi dövlət mərasimi üzrə korporativ əlaqələrə rəhbərlik: protokol, proqram və media. 33,2 milyon AZN investisiya, 47 iş yeri."}},
+ {tag:{en:"Build",az:"Quruculuq"},dt:{en:"Sep 2025 to Oct 2026",az:"Sentyabr 2025 - Oktyabr 2026"},t:{en:"Management structure, Dreamland Group",az:"Dreamland Group idarəetmə strukturu"},m:{en:"Dreamland Baku",az:"Dreamland Baku"},
+  d:{en:"Built the management team and six-department structure in a short time and handed it over in working condition.",az:"İdarəetmə komandasını və altı departamentli strukturu qısa müddətdə qurdum və işlək vəziyyətdə təhvil verdim."}},
+ {tag:{en:"Build",az:"Quruculuq"},dt:{en:"19 Apr 2026",az:"19 aprel 2026"},t:{en:"Kaşıbeyaz Restaurant Baku",az:"Kaşıbeyaz restoranı, Bakı"},m:{en:"Dreamland Baku",az:"Dreamland Baku"},
+  d:{en:"Led the opening of a well-known Turkish restaurant brand, from concept and menu to recruitment and launch.",az:"Tanınmış türk restoran brendinin açılışına konsepsiya və menyudan işə qəbul və başlanğıca qədər rəhbərlik etdim."}},
+ {tag:{en:"State ceremony",az:"Dövlət mərasimi"},dt:{en:"May 2025",az:"May 2025"},t:{en:"Opening of Nobel Food Industry",az:"Nobel Food Industry-nin açılışı"},m:{en:"Azersun Holding | Bina, Baku",az:"Azersun Holding | Binə, Bakı"},
+  d:{en:"Managed the state ceremony attended by President Ilham Aliyev: logistics, site readiness and visual presentation.",az:"Prezident İlham Əliyevin iştirak etdiyi dövlət mərasiminin idarə olunması: logistika, sahənin hazırlığı və vizual təqdimat."}},
+ {tag:{en:"International",az:"Beynəlxalq"},dt:{en:"Nov 2024",az:"Noyabr 2024"},t:{en:"COP29 Azersun programme",az:"COP29 Azersun proqramı"},m:{en:"Azersun Holding | Baku",az:"Azersun Holding | Bakı"},
+  d:{en:"Organized nearly 50 events at the Azersun pavilion, plus events in the Green Zone and the Blue Zone.",az:"Azersun pavilyonunda 50-yə yaxın tədbir, həmçinin Yaşıl Zona və Mavi Zonada tədbirlər təşkil etdim."}}
+];
+
+var JOBS=[
+ {b:"AH",dt:{en:"2021 - Present",az:"2021 - hazırda"},t:{en:"Director of Corporate Relations",az:"Korporativ Əlaqələr direktoru"},o:"Azersun Holding",l:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
+  d:{en:"Leads the group's corporate relations directorate, covering corporate communications, PR, events and media for one of Azerbaijan's largest conglomerates.",az:"Azərbaycanın ən böyük konqlomeratlarından biri üçün korporativ kommunikasiya, PR, tədbirlər və medianı əhatə edən korporativ əlaqələr direktorluğuna rəhbərlik."},
+  u:{en:["Leads a 20-person directorate","Strategic PR and CSR, crisis and reputation management","The group's senior voice with press and public stakeholders","Added Strategic Media Relations and Visual Communications departments in 2026"],
+     az:["20 nəfərlik direktorluğa rəhbərlik","Strateji PR və KSM, böhran və reputasiya idarəetməsi","Mətbuat və ictimai tərəflərlə münasibətdə qrupun baş səsi","2026-cı ildə Strateji Media Əlaqələri və Vizual Kommunikasiya departamentləri yaradıldı"]}},
+ {b:"DB",dt:{en:"Sep 2025 - Oct 2026",az:"Sentyabr 2025 - Oktyabr 2026"},t:{en:"Group CEO",az:"Group CEO"},o:"Dreamland Baku",l:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
+  d:{en:"Led all operations across eight brands in hospitality, education, wellness and entertainment.",az:"Qonaqpərvərlik, təhsil, sağlamlıq və əyləncə sahələrində səkkiz brendin bütün əməliyyatlarına rəhbərlik."},
+  u:{en:["Built the management team and a six-department structure","Launched Kaşıbeyaz Restaurant Baku","Coordinated investors, permitting bodies and operating partners for the flagship destination project"],
+     az:["İdarəetmə komandasını və altı departamentli strukturu qurdum","Kaşıbeyaz restoranını açdım","Əsas layihə üzrə investorlar, icazə verən qurumlar və əməliyyat tərəfdaşları ilə əlaqələndirmə"]}},
+ {b:"AH",dt:{en:"Sep 2019 - Apr 2026",az:"Sentyabr 2019 - Aprel 2026"},t:{en:"Head of Chairman's Office",az:"Sədr Ofisinin rəhbəri"},o:"Azersun Holding",l:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
+  d:{en:"Built and led the Chairman's Office from the start, acting as principal advisor to the Chairman.",az:"Sədr Ofisini sıfırdan qurdum və rəhbərlik etdim, Sədrin baş müşaviri kimi çalışdım."},
+  u:{en:["Confidential issue management on the Chairman's behalf","Alignment between the Chairman's office and senior management","Direct liaison with board members and government representatives"],
+     az:["Sədrin adından məxfi məsələlərin idarə edilməsi","Sədr ofisi ilə yuxarı rəhbərlik arasında uyğunluğun təmini","İdarə heyəti üzvləri və dövlət nümayəndələri ilə birbaşa əlaqə"]}},
+ {b:"ASB",dt:{en:"Jul 2010 - Sep 2019",az:"İyul 2010 - Sentyabr 2019"},t:{en:"Head of Marketing Department",az:"Marketinq departamentinin rəhbəri"},o:"ASB (Bank)",l:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
+  d:{en:"Led marketing, PR, call center and customer service, including consumer rights protection, for a national bank.",az:"Milli bank üçün marketinq, PR, çağrı mərkəzi və müştəri xidmətlərinə, o cümlədən istehlakçı hüquqlarının müdafiəsinə rəhbərlik."},
+  u:{en:["Launched the \"Super Extra\" Bazarstore co-brand credit card","Directed the bank's digital strategy"],
+     az:["\"Super Extra\" Bazarstore ko-brend kredit kartını işə saldım","Bankın rəqəmsal strategiyasına rəhbərlik etdim"]}},
+ {b:"BM",dt:{en:"2006 - 2010",az:"2006 - 2010"},t:{en:"Earlier career",az:"Erkən karyera"},o:"BM Technologies · Avirtel",l:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
+  d:{en:"PR Manager at BM Technologies (2009-2010) and Head of Creative at Avirtel (2006-2008), named Best Internet Telecommunication Company of the Year in 2008.",az:"BM Technologies şirkətində PR menecer (2009-2010), Avirtel şirkətində Kreativ departamentin rəhbəri (2006-2008). Avirtel 2008-ci ildə İlin ən yaxşı internet telekommunikasiya şirkəti seçilib."},u:{en:[],az:[]}}
+];
+
+var BOARDS={
+ cur:[
+  {tag:{en:"Education",az:"Təhsil"},dt:{en:"2024 - Present",az:"2024 - hazırda"},t:{en:"Director",az:"Direktor"},o:{en:"SABIS Sun International School",az:"SABIS Sun Beynəlxalq Məktəbi"}},
+  {tag:{en:"Sport",az:"İdman"},dt:{en:"2023 - Present",az:"2023 - hazırda"},t:{en:"Member of the Management Board",az:"İdarə Heyətinin üzvü"},o:{en:"Qarabağ FK",az:"Qarabağ FK"}},
+  {tag:{en:"Banking",az:"Bank"},dt:{en:"2024 - Present",az:"2024 - hazırda"},t:{en:"Member of the Audit Committee",az:"Audit Komitəsinin üzvü"},o:{en:"ASB (Bank)",az:"ASB (Bank)"}},
+  {tag:{en:"Industry",az:"Sənaye"},dt:{en:"2025 - Present",az:"2025 - hazırda"},t:{en:"Member of the Audit Committee",az:"Audit Komitəsinin üzvü"},o:{en:"Azersun Kağız ve Karton İstehsalat Korporasiyası",az:"Azersun Kağız ve Karton İstehsalat Korporasiyası"}}
+ ],
+ prev:[
+  {tag:{en:"Insurance",az:"Sığorta"},dt:{en:"2020 - 2024",az:"2020 - 2024"},t:{en:"Chairman of the Supervisory Board",az:"Müşahidə Şurasının sədri"},o:{en:"Azerbaijan Industrial Insurance Company",az:"Azərbaycan Sənaye Sığorta Şirkəti"}}
+ ]};
+
+var MEM=[
+ {tag:{en:"International",az:"Beynəlxalq"},dt:{en:"2024 - Present",az:"2024 - hazırda"},t:{en:"World Communications Forum Association, Davos",az:"World Communications Forum Association, Davos"},o:{en:"Individual Member. First individual member from Azerbaijan.",az:"Fərdi üzv. Azərbaycandan ilk fərdi üzv."}},
+ {tag:{en:"Community",az:"İcma"},dt:{en:"2013 - Present",az:"2013 - hazırda"},t:{en:"Marketing Community of Azerbaijan",az:"Azərbaycan Marketinq İcması"},o:{en:"Moderator",az:"Moderator"}},
+ {tag:{en:"Public sector",az:"Dövlət sektoru"},dt:{en:"2019 - 2026",az:"2019 - 2026"},t:{en:"Azerbaijan Entrepreneurs Confederation",az:"Azərbaycan Sahibkarlar Konfederasiyası"},o:{en:"Member, Agrarian Development Commission",az:"Aqrar İnkişaf Komissiyasının üzvü"}},
+ {tag:{en:"Public sector",az:"Dövlət sektoru"},dt:{en:"2019 - 2025",az:"2019 - 2025"},t:{en:"Agrarian Advisory Council",az:"Aqrar Məşvərət Şurası"},o:{en:"Committee Member",az:"Komitə üzvü"}},
+ {tag:{en:"Public sector",az:"Dövlət sektoru"},dt:{en:"2019 - 2023",az:"2019 - 2023"},t:{en:"State Customs Committee",az:"Dövlət Gömrük Komitəsi"},o:{en:"Acting Member, Cooperation Council",az:"Əməkdaşlıq Şurasının fəaliyyətdə olan üzvü"}},
+ {tag:{en:"Professional",az:"Peşəkar"},dt:{en:"2017 - 2019",az:"2017 - 2019"},t:{en:"Azerbaijan Banks Association · APRA",az:"Azərbaycan Banklar Assosiasiyası · APRA"},o:{en:"Marketing and PR Expert Group member; member of the Public Relations Association of Azerbaijan",az:"Marketinq və PR ekspert qrupunun üzvü; Azərbaycan Public Relations Assosiasiyasının üzvü"}}
+];
+
+var EDU=[
+ {b:"BİLGİ",t:{en:"Istanbul Bilgi University",az:"İstanbul Bilgi Universiteti"},d:{en:"MBA",az:"MBA"},y:"2015 - 2017"},
+ {b:"IBS",t:{en:"Istanbul Business School",az:"İstanbul Business School"},d:{en:"Micro MBA | Strategic Marketing and Brand Management",az:"Mikro MBA | Strateji marketinq və brend idarəetməsi"},y:"2017"},
+ {b:"YU",t:{en:"Yeditepe University",az:"Yeditepe Universiteti"},d:{en:"Digital Communication and Media",az:"Rəqəmsal kommunikasiya və media"},y:"2017"},
+ {b:"WU",t:{en:"Western University",az:"Western Universiteti"},d:{en:"Bachelor's Degree | Business Economics",az:"Bakalavr | Biznes iqtisadiyyatı"},y:"2004 - 2008"}
+];
+
+var lang="en",tab="cur",showAll=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  var L=T[lang];
+  document.documentElement.lang=lang;document.title=L.title;
+  document.querySelectorAll("[data-i]").forEach(function(el){var v=L[el.getAttribute("data-i")];if(v!==undefined)el.textContent=v});
+  $("langLbl").textContent=L.langLbl;
+  var list=showAll?PROJ:PROJ.slice(0,4),h="";
+  list.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.m[lang])+'</p><p class="txt">'+esc(x.d[lang])+'</p></article>'});
+  $("projList").innerHTML=h;$("moreBtn").textContent=showAll?L.less:L.more;
+  h="";
+  JOBS.forEach(function(x){var u="";x.u[lang].forEach(function(b){u+="<li>"+esc(b)+"</li>"});
+   h+='<article class="card"><div class="jhead"><div class="badge">'+x.b+'</div><span class="tag">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.o)+'</p><p class="loc">'+esc(x.l[lang])+'</p><p class="txt">'+esc(x.d[lang])+'</p>'+(u?"<ul>"+u+"</ul>":"")+'</article>'});
+  $("jobList").innerHTML=h;
+  h="";
+  BOARDS[tab].forEach(function(x){h+='<article class="card bcard"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="meta">'+esc(x.o[lang])+'</p></article>'});
+  $("boardList").innerHTML=h;
+  document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===tab)});
+  h="";
+  MEM.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="txt">'+esc(x.o[lang])+'</p></article>'});
+  $("memList").innerHTML=h;
+  h="";
+  EDU.forEach(function(x){h+='<div class="erow"><div class="badge" style="font-size:'+(x.b.length>3?17:24)+'px">'+x.b+'</div><div><h3>'+esc(x.t[lang])+'</h3><p class="d">'+esc(x.d[lang])+'</p><p class="d">'+x.y+'</p></div></div>'});
+  $("eduList").innerHTML=h;
+}
+$("langBtn").addEventListener("click",function(){lang=lang==="en"?"az":"en";try{localStorage.setItem("rs_lang",lang)}catch(e){}render()});
+$("moreBtn").addEventListener("click",function(){showAll=!showAll;render()});
+document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){tab=b.getAttribute("data-tab");render()})});
+(function(){var q=(location.search.match(/[?&]lang=(en|az)/)||[])[1],s=null;try{s=localStorage.getItem("rs_lang")}catch(e){}
+ lang=q||(s==="az"?"az":"en");render();
+ if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
+})();
+</script>
+</body>
 </html>
