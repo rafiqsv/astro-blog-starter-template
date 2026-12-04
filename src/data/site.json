@@ -2,6 +2,7 @@
   "portrait": "/images/rafig-shahverdiyev-corporate-relations-pr.jpeg",
   "linkedin": "https://www.linkedin.com/in/rafigshahverdiyev",
   "email": "rafiqsv@yahoo.com",
+  "instagram": "",
   "texts": {
     "role": {
       "en": "Head of Corporate Relations",
@@ -27,6 +28,18 @@
       "en": "State ceremonies, international platforms and businesses built from the ground up",
       "az": "Dövlət mərasimləri, beynəlxalq platformalar və sıfırdan qurulan bizneslər"
     },
+    "s_news": {
+      "en": "News",
+      "az": "Xəbərlər"
+    },
+    "s_news_p": {
+      "en": "Latest updates from Instagram",
+      "az": "Instagram-dan son yeniliklər"
+    },
+    "b_ig": {
+      "en": "Follow on Instagram",
+      "az": "Instagram-da izləyin"
+    },
     "more": {
       "en": "Show more",
       "az": "Daha çox"
@@ -34,14 +47,6 @@
     "less": {
       "en": "Show less",
       "az": "Daha az"
-    },
-    "s_exp": {
-      "en": "Professional Journey",
-      "az": "Peşəkar Səyahət"
-    },
-    "s_exp_p": {
-      "en": "More than 15 years in corporate relations, executive office leadership and operations",
-      "az": "Korporativ əlaqələr, sədr ofisinə rəhbərlik və əməliyyatlar sahəsində 15 ildən çox təcrübə"
     },
     "s_board": {
       "en": "Board Positions",
@@ -316,6 +321,7 @@
       }
     }
   ],
+  "news": [],
   "boards_current": [
     {
       "title": {
