@@ -1,11 +1,11 @@
 {
-  "portrait": "/portrait.jpg",
+  "portrait": "/images/rafig-shahverdiyev-corporate-relations-pr.jpeg",
   "linkedin": "https://www.linkedin.com/in/rafigshahverdiyev",
   "email": "rafiqsv@yahoo.com",
   "texts": {
     "role": {
-      "en": "Chief of Staff and Principal Advisor",
-      "az": "Chief of Staff və baş müşavir"
+      "en": "Head of Corporate Relations",
+      "az": "Korporativ Əlaqələr direktoru"
     },
     "org": {
       "en": "Azersun Holding | Corporate Relations",
@@ -17,7 +17,7 @@
     },
     "lead": {
       "en": "Fifteen years in corporate communications, stakeholder relations and executive leadership. Six years running the Chairman's Office of one of Azerbaijan's largest conglomerates.",
-      "az": "Korporativ kommunikasiya, tərəfdaş əlaqələri və icraçı rəhbərlik sahəsində on beş illik təcrübə. Azərbaycanın ən böyük konqlomeratlarından birində altı il Sədr Ofisinə rəhbərlik."
+      "az": "Korporativ kommunikasiya, tərəfdaş əlaqələri və icraçı rəhbərlik sahəsində on beş illik təcrübə. Azərbaycanın ən böyük holdinqlərindən birində altı il Sədr Ofisinə rəhbərlik."
     },
     "s_proj": {
       "en": "Selected Projects",
@@ -41,7 +41,7 @@
     },
     "s_exp_p": {
       "en": "More than 15 years in corporate relations, executive office leadership and operations",
-      "az": "Korporativ əlaqələr, icra ofisinə rəhbərlik və əməliyyatlar sahəsində 15 ildən çox təcrübə"
+      "az": "Korporativ əlaqələr, sədr ofisinə rəhbərlik və əməliyyatlar sahəsində 15 ildən çox təcrübə"
     },
     "s_board": {
       "en": "Board Positions",
@@ -80,8 +80,8 @@
       "az": "Əlaqə"
     },
     "c_text": {
-      "en": "For confidential conversations about Chief of Staff and advisory roles, write to me directly. I reply personally.",
-      "az": "Chief of Staff və məsləhətçi vəzifələr üzrə məxfi söhbət üçün birbaşa mənə yazın. Şəxsən cavab verirəm."
+      "en": "write to me directly - I reply personally.",
+      "az": "Mənə birbaşa yazın – şəxsən cavab verirəm."
     },
     "b_li": {
       "en": "View LinkedIn profile",
@@ -104,8 +104,8 @@
       "az": "EN English"
     },
     "title": {
-      "en": "Rafig Shahverdiyev | Chief of Staff and Principal Advisor",
-      "az": "Rafig Shahverdiyev | Chief of Staff və baş müşavir"
+      "en": "Rafig Shahverdiyev | Corporate Realations / Chief of Staff / Principal Advisor",
+      "az": "Rafiq Şahverdiyev | Korporativ Əlaqələr / Chies of Staff"
     }
   },
   "stats": [
@@ -124,14 +124,7 @@
       }
     },
     {
-      "value": "20",
-      "label": {
-        "en": "people in the Corporate Relations directorate",
-        "az": "nəfər Korporativ Əlaqələr direktorluğunda"
-      }
-    },
-    {
-      "value": "80-100",
+      "value": "100",
       "label": {
         "en": "events organized every year",
         "az": "tədbir hər il təşkil olunur"
@@ -147,6 +140,10 @@
   ],
   "projects": [
     {
+      "title": {
+        "en": "COP31 Azerbaijan Pavilion",
+        "az": "COP31 Azərbaycan pavilyonu"
+      },
       "tag": {
         "en": "International",
         "az": "Beynəlxalq"
@@ -154,10 +151,6 @@
       "date": {
         "en": "Nov 2026",
         "az": "Noyabr 2026"
-      },
-      "title": {
-        "en": "COP31 Azerbaijan Pavilion",
-        "az": "COP31 Azərbaycan pavilyonu"
       },
       "meta": {
         "en": "Azersun Holding | Antalya, Türkiye",
@@ -169,6 +162,10 @@
       }
     },
     {
+      "title": {
+        "en": "Opening of the Sunbeverage plant",
+        "az": "Sunbeverage zavodunun açılışı"
+      },
       "tag": {
         "en": "State ceremony",
         "az": "Dövlət mərasimi"
@@ -176,10 +173,6 @@
       "date": {
         "en": "6 Nov 2026",
         "az": "6 noyabr 2026"
-      },
-      "title": {
-        "en": "Opening of the Sunbeverage plant",
-        "az": "Sunbeverage zavodunun açılışı"
       },
       "meta": {
         "en": "Azersun Holding | Jabrayil",
@@ -191,6 +184,10 @@
       }
     },
     {
+      "title": {
+        "en": "WikiSun",
+        "az": "WikiSun"
+      },
       "tag": {
         "en": "CSR",
         "az": "KSM"
@@ -198,10 +195,6 @@
       "date": {
         "en": "Dec 2025 to present",
         "az": "Dekabr 2025 - hazırda"
-      },
-      "title": {
-        "en": "WikiSun",
-        "az": "WikiSun"
       },
       "meta": {
         "en": "Azersun Holding",
@@ -213,6 +206,10 @@
       }
     },
     {
+      "title": {
+        "en": "Opening of Promalt LLC",
+        "az": "Promalt MMC-nin açılışı"
+      },
       "tag": {
         "en": "State ceremony",
         "az": "Dövlət mərasimi"
@@ -220,10 +217,6 @@
       "date": {
         "en": "Oct 2025",
         "az": "Oktyabr 2025"
-      },
-      "title": {
-        "en": "Opening of Promalt LLC",
-        "az": "Promalt MMC-nin açılışı"
       },
       "meta": {
         "en": "Azersun Holding | Imishli",
@@ -235,6 +228,10 @@
       }
     },
     {
+      "title": {
+        "en": "Management structure, Dreamland",
+        "az": "Dreamland Group idarəetmə strukturu"
+      },
       "tag": {
         "en": "Build",
         "az": "Quruculuq"
@@ -242,10 +239,6 @@
       "date": {
         "en": "Sep 2025 to Oct 2026",
         "az": "Sentyabr 2025 - Oktyabr 2026"
-      },
-      "title": {
-        "en": "Management structure, Dreamland Group",
-        "az": "Dreamland Group idarəetmə strukturu"
       },
       "meta": {
         "en": "Dreamland Baku",
@@ -257,6 +250,10 @@
       }
     },
     {
+      "title": {
+        "en": "Kaşıbeyaz Restaurant Baku",
+        "az": "Kaşıbeyaz restoranı, Bakı"
+      },
       "tag": {
         "en": "Build",
         "az": "Quruculuq"
@@ -264,10 +261,6 @@
       "date": {
         "en": "19 Apr 2026",
         "az": "19 aprel 2026"
-      },
-      "title": {
-        "en": "Kaşıbeyaz Restaurant Baku",
-        "az": "Kaşıbeyaz restoranı, Bakı"
       },
       "meta": {
         "en": "Dreamland Baku",
@@ -279,6 +272,10 @@
       }
     },
     {
+      "title": {
+        "en": "Opening of Nobel Food Industry",
+        "az": "Nobel Food Industry-nin açılışı"
+      },
       "tag": {
         "en": "State ceremony",
         "az": "Dövlət mərasimi"
@@ -286,10 +283,6 @@
       "date": {
         "en": "May 2025",
         "az": "May 2025"
-      },
-      "title": {
-        "en": "Opening of Nobel Food Industry",
-        "az": "Nobel Food Industry-nin açılışı"
       },
       "meta": {
         "en": "Azersun Holding | Bina, Baku",
@@ -301,6 +294,10 @@
       }
     },
     {
+      "title": {
+        "en": "COP29 Azersun programme",
+        "az": "COP29 Azersun proqramı"
+      },
       "tag": {
         "en": "International",
         "az": "Beynəlxalq"
@@ -308,10 +305,6 @@
       "date": {
         "en": "Nov 2024",
         "az": "Noyabr 2024"
-      },
-      "title": {
-        "en": "COP29 Azersun programme",
-        "az": "COP29 Azersun proqramı"
       },
       "meta": {
         "en": "Azersun Holding | Baku",
@@ -323,170 +316,8 @@
       }
     }
   ],
-  "jobs": [
-    {
-      "badge": "AH",
-      "date": {
-        "en": "2021 - Present",
-        "az": "2021 - hazırda"
-      },
-      "title": {
-        "en": "Director of Corporate Relations",
-        "az": "Korporativ Əlaqələr direktoru"
-      },
-      "org": "Azersun Holding",
-      "location": {
-        "en": "Baku, Azerbaijan",
-        "az": "Bakı, Azərbaycan"
-      },
-      "text": {
-        "en": "Leads the group's corporate relations directorate, covering corporate communications, PR, events and media for one of Azerbaijan's largest conglomerates.",
-        "az": "Azərbaycanın ən böyük konqlomeratlarından biri üçün korporativ kommunikasiya, PR, tədbirlər və medianı əhatə edən korporativ əlaqələr direktorluğuna rəhbərlik."
-      },
-      "bullets": {
-        "en": [
-          "Leads a 20-person directorate",
-          "Strategic PR and CSR, crisis and reputation management",
-          "The group's senior voice with press and public stakeholders",
-          "Added Strategic Media Relations and Visual Communications departments in 2026"
-        ],
-        "az": [
-          "20 nəfərlik direktorluğa rəhbərlik",
-          "Strateji PR və KSM, böhran və reputasiya idarəetməsi",
-          "Mətbuat və ictimai tərəflərlə münasibətdə qrupun baş səsi",
-          "2026-cı ildə Strateji Media Əlaqələri və Vizual Kommunikasiya departamentləri yaradıldı"
-        ]
-      }
-    },
-    {
-      "badge": "DB",
-      "date": {
-        "en": "Sep 2025 - Oct 2026",
-        "az": "Sentyabr 2025 - Oktyabr 2026"
-      },
-      "title": {
-        "en": "Group CEO",
-        "az": "Group CEO"
-      },
-      "org": "Dreamland Baku",
-      "location": {
-        "en": "Baku, Azerbaijan",
-        "az": "Bakı, Azərbaycan"
-      },
-      "text": {
-        "en": "Led all operations across eight brands in hospitality, education, wellness and entertainment.",
-        "az": "Qonaqpərvərlik, təhsil, sağlamlıq və əyləncə sahələrində səkkiz brendin bütün əməliyyatlarına rəhbərlik."
-      },
-      "bullets": {
-        "en": [
-          "Built the management team and a six-department structure",
-          "Launched Kaşıbeyaz Restaurant Baku",
-          "Coordinated investors, permitting bodies and operating partners for the flagship destination project"
-        ],
-        "az": [
-          "İdarəetmə komandasını və altı departamentli strukturu qurdum",
-          "Kaşıbeyaz restoranını açdım",
-          "Əsas layihə üzrə investorlar, icazə verən qurumlar və əməliyyat tərəfdaşları ilə əlaqələndirmə"
-        ]
-      }
-    },
-    {
-      "badge": "AH",
-      "date": {
-        "en": "Sep 2019 - Apr 2026",
-        "az": "Sentyabr 2019 - Aprel 2026"
-      },
-      "title": {
-        "en": "Head of Chairman's Office",
-        "az": "Sədr Ofisinin rəhbəri"
-      },
-      "org": "Azersun Holding",
-      "location": {
-        "en": "Baku, Azerbaijan",
-        "az": "Bakı, Azərbaycan"
-      },
-      "text": {
-        "en": "Built and led the Chairman's Office from the start, acting as principal advisor to the Chairman.",
-        "az": "Sədr Ofisini sıfırdan qurdum və rəhbərlik etdim, Sədrin baş müşaviri kimi çalışdım."
-      },
-      "bullets": {
-        "en": [
-          "Confidential issue management on the Chairman's behalf",
-          "Alignment between the Chairman's office and senior management",
-          "Direct liaison with board members and government representatives"
-        ],
-        "az": [
-          "Sədrin adından məxfi məsələlərin idarə edilməsi",
-          "Sədr ofisi ilə yuxarı rəhbərlik arasında uyğunluğun təmini",
-          "İdarə heyəti üzvləri və dövlət nümayəndələri ilə birbaşa əlaqə"
-        ]
-      }
-    },
-    {
-      "badge": "ASB",
-      "date": {
-        "en": "Jul 2010 - Sep 2019",
-        "az": "İyul 2010 - Sentyabr 2019"
-      },
-      "title": {
-        "en": "Head of Marketing Department",
-        "az": "Marketinq departamentinin rəhbəri"
-      },
-      "org": "ASB (Bank)",
-      "location": {
-        "en": "Baku, Azerbaijan",
-        "az": "Bakı, Azərbaycan"
-      },
-      "text": {
-        "en": "Led marketing, PR, call center and customer service, including consumer rights protection, for a national bank.",
-        "az": "Milli bank üçün marketinq, PR, çağrı mərkəzi və müştəri xidmətlərinə, o cümlədən istehlakçı hüquqlarının müdafiəsinə rəhbərlik."
-      },
-      "bullets": {
-        "en": [
-          "Launched the \"Super Extra\" Bazarstore co-brand credit card",
-          "Directed the bank's digital strategy"
-        ],
-        "az": [
-          "\"Super Extra\" Bazarstore ko-brend kredit kartını işə saldım",
-          "Bankın rəqəmsal strategiyasına rəhbərlik etdim"
-        ]
-      }
-    },
-    {
-      "badge": "BM",
-      "date": {
-        "en": "2006 - 2010",
-        "az": "2006 - 2010"
-      },
-      "title": {
-        "en": "Earlier career",
-        "az": "Erkən karyera"
-      },
-      "org": "BM Technologies · Avirtel",
-      "location": {
-        "en": "Baku, Azerbaijan",
-        "az": "Bakı, Azərbaycan"
-      },
-      "text": {
-        "en": "PR Manager at BM Technologies (2009-2010) and Head of Creative at Avirtel (2006-2008), named Best Internet Telecommunication Company of the Year in 2008.",
-        "az": "BM Technologies şirkətində PR menecer (2009-2010), Avirtel şirkətində Kreativ departamentin rəhbəri (2006-2008). Avirtel 2008-ci ildə İlin ən yaxşı internet telekommunikasiya şirkəti seçilib."
-      },
-      "bullets": {
-        "en": [],
-        "az": []
-      }
-    }
-  ],
   "boards_current": [
     {
-      "tag": {
-        "en": "Education",
-        "az": "Təhsil"
-      },
-      "date": {
-        "en": "2024 - Present",
-        "az": "2024 - hazırda"
-      },
       "title": {
         "en": "Director",
         "az": "Direktor"
@@ -494,17 +325,17 @@
       "org": {
         "en": "SABIS Sun International School",
         "az": "SABIS Sun Beynəlxalq Məktəbi"
+      },
+      "tag": {
+        "en": "Education",
+        "az": "Təhsil"
+      },
+      "date": {
+        "en": "2024 - Present",
+        "az": "2024 - hazırda"
       }
     },
     {
-      "tag": {
-        "en": "Sport",
-        "az": "İdman"
-      },
-      "date": {
-        "en": "2023 - Present",
-        "az": "2023 - hazırda"
-      },
       "title": {
         "en": "Member of the Management Board",
         "az": "İdarə Heyətinin üzvü"
@@ -512,17 +343,17 @@
       "org": {
         "en": "Qarabağ FK",
         "az": "Qarabağ FK"
+      },
+      "tag": {
+        "en": "Sport",
+        "az": "İdman"
+      },
+      "date": {
+        "en": "2023 - Present",
+        "az": "2023 - hazırda"
       }
     },
     {
-      "tag": {
-        "en": "Banking",
-        "az": "Bank"
-      },
-      "date": {
-        "en": "2024 - Present",
-        "az": "2024 - hazırda"
-      },
       "title": {
         "en": "Member of the Audit Committee",
         "az": "Audit Komitəsinin üzvü"
@@ -530,17 +361,17 @@
       "org": {
         "en": "ASB (Bank)",
         "az": "ASB (Bank)"
+      },
+      "tag": {
+        "en": "Banking",
+        "az": "Bank"
+      },
+      "date": {
+        "en": "2024 - Present",
+        "az": "2024 - hazırda"
       }
     },
     {
-      "tag": {
-        "en": "Industry",
-        "az": "Sənaye"
-      },
-      "date": {
-        "en": "2025 - Present",
-        "az": "2025 - hazırda"
-      },
       "title": {
         "en": "Member of the Audit Committee",
         "az": "Audit Komitəsinin üzvü"
@@ -548,19 +379,19 @@
       "org": {
         "en": "Azersun Kağız ve Karton İstehsalat Korporasiyası",
         "az": "Azersun Kağız ve Karton İstehsalat Korporasiyası"
+      },
+      "tag": {
+        "en": "Industry",
+        "az": "Sənaye"
+      },
+      "date": {
+        "en": "2025 - Present",
+        "az": "2025 - hazırda"
       }
     }
   ],
   "boards_previous": [
     {
-      "tag": {
-        "en": "Insurance",
-        "az": "Sığorta"
-      },
-      "date": {
-        "en": "2020 - 2024",
-        "az": "2020 - 2024"
-      },
       "title": {
         "en": "Chairman of the Supervisory Board",
         "az": "Müşahidə Şurasının sədri"
@@ -568,19 +399,19 @@
       "org": {
         "en": "Azerbaijan Industrial Insurance Company",
         "az": "Azərbaycan Sənaye Sığorta Şirkəti"
+      },
+      "tag": {
+        "en": "Insurance",
+        "az": "Sığorta"
+      },
+      "date": {
+        "en": "2020 - 2024",
+        "az": "2020 - 2024"
       }
     }
   ],
   "memberships": [
     {
-      "tag": {
-        "en": "International",
-        "az": "Beynəlxalq"
-      },
-      "date": {
-        "en": "2024 - Present",
-        "az": "2024 - hazırda"
-      },
       "title": {
         "en": "World Communications Forum Association, Davos",
         "az": "World Communications Forum Association, Davos"
@@ -588,17 +419,17 @@
       "text": {
         "en": "Individual Member. First individual member from Azerbaijan.",
         "az": "Fərdi üzv. Azərbaycandan ilk fərdi üzv."
+      },
+      "tag": {
+        "en": "International",
+        "az": "Beynəlxalq"
+      },
+      "date": {
+        "en": "2024 - Present",
+        "az": "2024 - hazırda"
       }
     },
     {
-      "tag": {
-        "en": "Community",
-        "az": "İcma"
-      },
-      "date": {
-        "en": "2013 - Present",
-        "az": "2013 - hazırda"
-      },
       "title": {
         "en": "Marketing Community of Azerbaijan",
         "az": "Azərbaycan Marketinq İcması"
@@ -606,17 +437,17 @@
       "text": {
         "en": "Moderator",
         "az": "Moderator"
+      },
+      "tag": {
+        "en": "Community",
+        "az": "İcma"
+      },
+      "date": {
+        "en": "2013 - Present",
+        "az": "2013 - hazırda"
       }
     },
     {
-      "tag": {
-        "en": "Public sector",
-        "az": "Dövlət sektoru"
-      },
-      "date": {
-        "en": "2019 - 2026",
-        "az": "2019 - 2026"
-      },
       "title": {
         "en": "Azerbaijan Entrepreneurs Confederation",
         "az": "Azərbaycan Sahibkarlar Konfederasiyası"
@@ -624,17 +455,17 @@
       "text": {
         "en": "Member, Agrarian Development Commission",
         "az": "Aqrar İnkişaf Komissiyasının üzvü"
-      }
-    },
-    {
+      },
       "tag": {
         "en": "Public sector",
         "az": "Dövlət sektoru"
       },
       "date": {
-        "en": "2019 - 2025",
-        "az": "2019 - 2025"
-      },
+        "en": "2019 - 2026",
+        "az": "2019 - 2026"
+      }
+    },
+    {
       "title": {
         "en": "Agrarian Advisory Council",
         "az": "Aqrar Məşvərət Şurası"
@@ -642,17 +473,17 @@
       "text": {
         "en": "Committee Member",
         "az": "Komitə üzvü"
-      }
-    },
-    {
+      },
       "tag": {
         "en": "Public sector",
         "az": "Dövlət sektoru"
       },
       "date": {
-        "en": "2019 - 2023",
-        "az": "2019 - 2023"
-      },
+        "en": "2019 - 2025",
+        "az": "2019 - 2025"
+      }
+    },
+    {
       "title": {
         "en": "State Customs Committee",
         "az": "Dövlət Gömrük Komitəsi"
@@ -660,17 +491,17 @@
       "text": {
         "en": "Acting Member, Cooperation Council",
         "az": "Əməkdaşlıq Şurasının fəaliyyətdə olan üzvü"
+      },
+      "tag": {
+        "en": "Public sector",
+        "az": "Dövlət sektoru"
+      },
+      "date": {
+        "en": "2019 - 2023",
+        "az": "2019 - 2023"
       }
     },
     {
-      "tag": {
-        "en": "Professional",
-        "az": "Peşəkar"
-      },
-      "date": {
-        "en": "2017 - 2019",
-        "az": "2017 - 2019"
-      },
       "title": {
         "en": "Azerbaijan Banks Association · APRA",
         "az": "Azərbaycan Banklar Assosiasiyası · APRA"
@@ -678,6 +509,14 @@
       "text": {
         "en": "Marketing and PR Expert Group member; member of the Public Relations Association of Azerbaijan",
         "az": "Marketinq və PR ekspert qrupunun üzvü; Azərbaycan Public Relations Assosiasiyasının üzvü"
+      },
+      "tag": {
+        "en": "Professional",
+        "az": "Peşəkar"
+      },
+      "date": {
+        "en": "2017 - 2019",
+        "az": "2017 - 2019"
       }
     }
   ],
