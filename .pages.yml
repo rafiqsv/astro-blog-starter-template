@@ -23,6 +23,10 @@ content:
       - name: email
         label: "E-poçt"
         type: string
+      - name: instagram
+        label: "Instagram profil linki"
+        description: "Məs. https://www.instagram.com/istifadeci_adi. Boş qalsa, Xəbərlər bölməsində izləmə düyməsi görünmür."
+        type: string
       - name: texts
         label: "Başlıqlar və mətnlər"
         type: object
@@ -107,8 +111,8 @@ content:
               - name: az
                 label: Azərbaycanca
                 type: string
-          - name: s_exp
-            label: "Karyera bölməsinin başlığı"
+          - name: s_news
+            label: "Xəbərlər bölməsinin başlığı"
             type: object
             fields:
               - name: en
@@ -117,16 +121,26 @@ content:
               - name: az
                 label: Azərbaycanca
                 type: string
-          - name: s_exp_p
-            label: "Karyera bölməsinin alt mətni"
+          - name: s_news_p
+            label: "Xəbərlər bölməsinin alt mətni"
             type: object
             fields:
               - name: en
                 label: English
-                type: text
+                type: string
               - name: az
                 label: Azərbaycanca
-                type: text
+                type: string
+          - name: b_ig
+            label: "Instagram düyməsinin yazısı"
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: az
+                label: Azərbaycanca
+                type: string
           - name: s_board
             label: "İdarə heyəti bölməsinin başlığı"
             type: object
@@ -367,72 +381,22 @@ content:
               - name: az
                 label: Azərbaycanca
                 type: text
-      - name: jobs
-        label: "Peşəkar karyera"
+      - name: news
+        label: "Xəbərlər (Instagram postları)"
+        description: "Instagram-da postu açın, ... menyusundan Copy link seçin və linki bura yapışdırın. Siyahının əvvəlindəki post saytda birinci görünür. Siyahı boş olsa, bölmə saytda görünmür."
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{index}. {fields.title.az} ({org})"
+            summary: "{index}. {url}"
         fields:
-          - name: badge
-            label: "Loqo hərfləri (məs. AH)"
+          - name: url
+            label: "Instagram post linki"
             type: string
-          - name: title
-            label: "Vəzifə"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: az
-                label: Azərbaycanca
-                type: string
-          - name: org
-            label: "Şirkət"
-            type: string
-          - name: date
-            label: "Tarix"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: az
-                label: Azərbaycanca
-                type: string
-          - name: location
-            label: "Yer"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: az
-                label: Azərbaycanca
-                type: string
-          - name: text
-            label: "Təsvir"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: text
-              - name: az
-                label: Azərbaycanca
-                type: text
-          - name: bullets
-            label: "Əsas nailiyyətlər (maddələr)"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-                list: true
-              - name: az
-                label: Azərbaycanca
-                type: string
-                list: true
+            required: true
+            pattern:
+              regex: '^https://(www\.)?instagram\.com/(p|reel|tv)/.+'
+              message: "Instagram post və ya reel linki olmalıdır (https://www.instagram.com/p/...)"
       - name: boards_current
         label: "İdarə heyəti: hazırkı"
         type: object
