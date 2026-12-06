@@ -5,7 +5,7 @@
   "instagram": "https://www.instagram.com/rafiq.shahverdiyev/",
   "news_feed": "https://feeds.behold.so/mLzicDVN6XIOhj7OegdW",
   "seo": {
-    "description": "Rafig Shahverdiyev, Head of Corporate Relations at Azersun Holding in Baku. Fifteen years in corporate communications, stakeholder relations and executive leadership.",
+    "description": "Rafig Shahverdiyev, Director of Corporate Relations at Azersun Holding in Baku. Fifteen years in corporate communications, stakeholder relations and executive leadership.",
     "alternate_names": [
       "Rafiq Shahverdiyev",
       "Rafiq Şahverdiyev",
@@ -16,12 +16,12 @@
   },
   "texts": {
     "role": {
-      "en": "Head of Corporate Relations",
-      "az": "Korporativ Əlaqələr direktoru"
+      "en": "Director of Corporate Relations, Azersun Holding",
+      "az": "Azersun Holding, Korporativ Əlaqələr direktoru"
     },
     "org": {
-      "en": "Azersun Holding | Corporate Relations",
-      "az": "Azersun Holding | Korporativ Əlaqələr"
+      "en": "Board and audit committee experience in banking, insurance, industry and sport",
+      "az": "Bank, sığorta, sənaye və idman sahələrində idarə heyəti və audit komitəsi təcrübəsi"
     },
     "where": {
       "en": "Baku, Azerbaijan",
@@ -120,8 +120,8 @@
       "az": "EN English"
     },
     "title": {
-      "en": "Rafig Shahverdiyev | Corporate Relations / Chief of Staff / Principal Advisor",
-      "az": "Rafiq Şahverdiyev | Korporativ Əlaqələr / Chief of Staff"
+      "en": "Rafig Shahverdiyev | Director of Corporate Relations",
+      "az": "Rafiq Şahverdiyev | Korporativ Əlaqələr direktoru"
     }
   },
   "stats": [
@@ -353,24 +353,6 @@
     },
     {
       "title": {
-        "en": "Member of the Management Board",
-        "az": "İdarə Heyətinin üzvü"
-      },
-      "org": {
-        "en": "Qarabağ FK",
-        "az": "Qarabağ FK"
-      },
-      "tag": {
-        "en": "Sport",
-        "az": "İdman"
-      },
-      "date": {
-        "en": "2023 - Present",
-        "az": "2023 - hazırda"
-      }
-    },
-    {
-      "title": {
         "en": "Member of the Audit Committee",
         "az": "Audit Komitəsinin üzvü"
       },
@@ -407,6 +389,24 @@
     }
   ],
   "boards_previous": [
+    {
+      "title": {
+        "en": "Member of the Management Board",
+        "az": "İdarə Heyətinin üzvü"
+      },
+      "org": {
+        "en": "Qarabağ FK",
+        "az": "Qarabağ FK"
+      },
+      "tag": {
+        "en": "Sport",
+        "az": "İdman"
+      },
+      "date": {
+        "en": "2023 - 2026",
+        "az": "2023 - 2026"
+      }
+    },
     {
       "title": {
         "en": "Chairman of the Supervisory Board",
