@@ -4,6 +4,16 @@
   "email": "rafig@rafigshahverdiyev.com",
   "instagram": "https://www.instagram.com/rafiq.shahverdiyev/",
   "news_feed": "https://feeds.behold.so/mLzicDVN6XIOhj7OegdW",
+  "seo": {
+    "description": "Rafig Shahverdiyev, Head of Corporate Relations at Azersun Holding in Baku. Fifteen years in corporate communications, stakeholder relations and executive leadership.",
+    "alternate_names": [
+      "Rafiq Shahverdiyev",
+      "Rafiq Şahverdiyev",
+      "Rafig Shahverdiev",
+      "Rafiq Shahverdiev"
+    ],
+    "og_image": ""
+  },
   "texts": {
     "role": {
       "en": "Head of Corporate Relations",
@@ -110,8 +120,8 @@
       "az": "EN English"
     },
     "title": {
-      "en": "Rafig Shahverdiyev | Corporate Realations / Chief of Staff / Principal Advisor",
-      "az": "Rafiq Şahverdiyev | Korporativ Əlaqələr / Chies of Staff"
+      "en": "Rafig Shahverdiyev | Corporate Relations / Chief of Staff / Principal Advisor",
+      "az": "Rafiq Şahverdiyev | Korporativ Əlaqələr / Chief of Staff"
     }
   },
   "stats": [
