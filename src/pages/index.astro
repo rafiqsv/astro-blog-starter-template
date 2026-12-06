@@ -15,6 +15,27 @@ const MEM = list(site.memberships).map((x) => ({ tag: x.tag, dt: x.date, t: x.ti
 const FEED = site.news_feed || '';
 const DEF = { s_news: ['News', 'Xəbərlər'], b_ig: ['Follow on Instagram', 'Instagram-da izləyin'], b_igpost: ['View on Instagram', 'Instagram-da bax'] };
 for (const [k, [en, az]] of Object.entries(DEF)) { if (!T.en[k]) T.en[k] = en; if (!T.az[k]) T.az[k] = az; }
+const SITE_URL = new URL('/', Astro.site || 'https://rafigshahverdiyev.com').href;
+const SEO = site.seo || {};
+const SEO_DESC = SEO.description || EN.lead || '';
+const abs = (p) => new URL(p || '/', SITE_URL).href;
+const OG_IMG = abs(SEO.og_image || site.portrait);
+const PERSON = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Rafig Shahverdiyev',
+  alternateName: list(SEO.alternate_names),
+  url: SITE_URL,
+  image: abs(site.portrait),
+  description: SEO_DESC,
+  jobTitle: EN.role,
+  worksFor: EN.org ? { '@type': 'Organization', name: String(EN.org).split('|')[0].trim() } : undefined,
+  address: { '@type': 'PostalAddress', addressLocality: 'Baku', addressCountry: 'AZ' },
+  email: site.email ? 'mailto:' + site.email : undefined,
+  alumniOf: list(site.education).map((e) => ({ '@type': 'EducationalOrganization', name: e.title && e.title.en })).filter((e) => e.name),
+  memberOf: list(site.memberships).map((m) => ({ '@type': 'Organization', name: m.title && m.title.en })).filter((m) => m.name),
+  sameAs: [site.linkedin, site.instagram].filter(Boolean),
+};
 const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degree, y: x.years }));
 ---
 <!DOCTYPE html>
@@ -22,10 +43,29 @@ const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degr
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0F1B2D">
 <title>{EN.title}</title>
-<meta name="description" content="Rafig Shahverdiyev. Chief of Staff and Principal Advisor to Chairman and Board. Baku, Azerbaijan.">
+<meta name="description" content={SEO_DESC}>
+<link rel="canonical" href={SITE_URL}>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="author" content="Rafig Shahverdiyev">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Rafig Shahverdiyev">
+<meta property="og:title" content={EN.title}>
+<meta property="og:description" content={SEO_DESC}>
+<meta property="og:url" content={SITE_URL}>
+<meta property="og:image" content={OG_IMG}>
+<meta property="og:image:alt" content="Rafig Shahverdiyev">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="az_AZ">
+<meta property="profile:first_name" content="Rafig">
+<meta property="profile:last_name" content="Shahverdiyev">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={EN.title}>
+<meta name="twitter:description" content={SEO_DESC}>
+<meta name="twitter:image" content={OG_IMG}>
+<script type="application/ld+json" set:html={JSON.stringify(PERSON)}></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
