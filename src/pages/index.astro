@@ -72,7 +72,7 @@ const EDU = list(site.education).map((x) => ({ b: x.badge, t: x.title, d: x.degr
 <style is:global>
 :root{
   --navy:#0F1B2D;--navy2:#16263D;--navy3:#1E3350;
-  --gold:#DD9A3C;--gold2:#E9B66A;
+  --gold:#A9B4C0;--gold2:#D3DAE2;
   --paper:#F9F7F1;--card:#FFFFFF;--ink:#262626;--muted:#64707D;--line:#E7E2D6;--pill:#EEF1F5;
   --disp:'Italiana',Georgia,serif;--sans:'Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
   --max:1120px;--pad:clamp(18px,4vw,40px);
@@ -172,7 +172,7 @@ section{padding:clamp(60px,8vw,100px) 0}
 .erow{display:flex;gap:26px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
 .erow:last-child{border-bottom:0}
 .erow h3{font-size:26px;color:var(--navy)}.card h3,.bcard h3,.erow h3{font-family:var(--sans);font-weight:600;font-size:19px;line-height:1.3}
-.erow .d{color:var(--muted);font-size:15px;margin-top:4px}.edu{max-width:none;display:grid;grid-template-columns:repeat(2,1fr);gap:26px}.erow{position:relative;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(15,27,45,.07);padding:28px 30px;border-bottom:0;overflow:hidden}.erow::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#5B6B7E,var(--gold2) 50%,#5B6B7E)}@media(max-width:760px){.edu{grid-template-columns:1fr}}
+.erow .d{color:var(--muted);font-size:15px;margin-top:4px}.edu{max-width:none;display:grid;grid-template-columns:repeat(2,1fr);gap:26px}.erow{position:relative;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(15,27,45,.07);padding:28px 30px;border-bottom:0;overflow:hidden}.erow::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#5B6B7E,var(--gold2) 50%,#5B6B7E)}@media(max-width:760px){.edu{grid-template-columns:1fr}}.org svg g{stroke:var(--gold2)}
 
 /* contact + footer */
 .contact{background:linear-gradient(180deg,#132238,#0F1B2D);color:#fff;text-align:center}
