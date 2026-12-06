@@ -215,16 +215,6 @@ content:
               - name: az
                 label: Azərbaycanca
                 type: string
-          - name: langs
-            label: "Dillər sətri"
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: az
-                label: Azərbaycanca
-                type: string
           - name: s_c
             label: "Əlaqə bölməsinin başlığı"
             type: object
