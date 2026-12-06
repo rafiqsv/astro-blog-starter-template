@@ -31,6 +31,23 @@ content:
         label: "Xəbərlər lenti (Behold JSON linki)"
         description: "Xəbərlər bölməsi son 6 Instagram postunu bu lentdən avtomatik götürür (gündə bir dəfə yenilənir). Boş qalsa, bölmə görünmür."
         type: string
+      - name: seo
+        label: "SEO (Google axtarışı)"
+        type: object
+        fields:
+          - name: description
+            label: "Axtarış nəticəsindəki təsvir"
+            description: "Google və sosial şəbəkə paylaşımlarında adın altında görünən 1-2 cümlə. İdeal uzunluq 150-160 simvol, ingiliscə."
+            type: text
+          - name: alternate_names
+            label: "Adınızın digər yazılışları"
+            description: "İnsanlar sizi bu yazılışlarla axtararsa, Google onları eyni şəxs kimi tanıyacaq."
+            type: string
+            list: true
+          - name: og_image
+            label: "Paylaşım şəkli (istəyə görə)"
+            description: "Link LinkedIn, WhatsApp və s. yerdə paylaşılanda görünən şəkil. Boş qalsa, portret istifadə olunur."
+            type: image
       - name: texts
         label: "Başlıqlar və mətnlər"
         type: object
