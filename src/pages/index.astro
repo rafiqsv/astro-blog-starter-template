@@ -330,10 +330,10 @@ function render(){
   $("boardList").innerHTML=h;
   document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.getAttribute("data-tab")===tab)});
   h="";
-  MEM.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="txt">'+esc(x.o[lang])+'</p></article>'});
+  MEM.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.o[lang])+'</h3><p class="meta">'+esc(x.t[lang])+'</p></article>'});
   $("memList").innerHTML=h;
   h="";
-  PUB.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.t[lang])+'</h3><p class="txt">'+esc(x.o[lang])+'</p></article>'});
+  PUB.forEach(function(x){h+='<article class="card"><div class="top"><span class="tag">'+esc(x.tag[lang])+'</span><span class="date">'+esc(x.dt[lang])+'</span></div><h3>'+esc(x.o[lang])+'</h3><p class="meta">'+esc(x.t[lang])+'</p></article>'});
   $("pubList").innerHTML=h;
   h="";
   EDU.forEach(function(x){h+='<div class="erow"><div class="badge" style="font-size:'+(x.b.length>3?17:24)+'px">'+x.b+'</div><div><h3>'+esc(x.t[lang])+'</h3><p class="d">'+esc(x.d[lang])+'</p><p class="d">'+x.y+'</p></div></div>'});
