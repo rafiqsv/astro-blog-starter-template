@@ -199,8 +199,8 @@ function render(){
   const mb=document.getElementById("moreBtn");mb.style.display=P.length>4?"":"none";mb.textContent=all?tx("less"):tx("more");
   const B=[...(S.boards_current||[]),...(S.boards_previous||[])];
   document.getElementById("boardList").innerHTML=B.map(b=>`<article class="row"><h3>${esc(get(b.title))}</h3><div class="m">${esc(get(b.org))}</div><div class="y">${esc(get(b.date))}</div></article>`).join("");
-  document.getElementById("memList").innerHTML=(S.memberships||[]).map(m=>`<article class="row"><h3>${esc(get(m.title))}</h3><div class="m">${esc(get(m.text))}</div><div class="y">${esc(get(m.date))}</div></article>`).join("");
-  document.getElementById("pubList").innerHTML=(S.public_roles||[]).map(m=>`<article class="row"><h3>${esc(get(m.title))}</h3><div class="m">${esc(get(m.text))}</div><div class="y">${esc(get(m.date))}</div></article>`).join("");
+  document.getElementById("memList").innerHTML=(S.memberships||[]).map(m=>`<article class="row"><h3>${esc(get(m.text))}</h3><div class="m">${esc(get(m.title))}</div><div class="y">${esc(get(m.date))}</div></article>`).join("");
+  document.getElementById("pubList").innerHTML=(S.public_roles||[]).map(m=>`<article class="row"><h3>${esc(get(m.text))}</h3><div class="m">${esc(get(m.title))}</div><div class="y">${esc(get(m.date))}</div></article>`).join("");
   document.getElementById("eduList").innerHTML=(S.education||[]).map(e=>`<article class="row"><h3>${esc(get(e.title))}</h3><div class="m">${esc(get(e.degree))}</div><div class="y">${esc(e.years)}</div></article>`).join("");
   renderNews();
 }
