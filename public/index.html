@@ -155,6 +155,18 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 .post img{width:100%;height:100%;object-fit:cover;display:block}
 .post p{margin:8px 0 0;font-size:13px;line-height:1.45;color:#2A2A28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .note{color:var(--mute);font-size:14px}
+#postDlg{border:0;padding:0;width:min(940px,94vw);max-width:none;max-height:90vh;background:var(--bg);color:var(--ink);overflow:auto}
+#postDlg::backdrop{background:rgba(13,13,13,.72)}
+#postDlg .x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;background:var(--bg);text-align:center;line-height:36px;font-size:22px}
+#postDlg .x:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .pi{background:#0D0D0D;display:flex;align-items:center;justify-content:center}
+.pd .pi img{width:100%;max-height:86vh;object-fit:contain;display:block}
+.pd .pt{padding:56px 30px 30px;display:flex;flex-direction:column;gap:18px;max-height:86vh;overflow:auto}
+.pd .pt p{margin:0;white-space:pre-line;font-size:15px;line-height:1.65;color:#2A2A28}
+.pd .pl{align-self:flex-start;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:11px 20px}
+.pd .pl:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.pd{grid-template-columns:1fr}.pd .pi img{max-height:55vh}.pd .pt{padding:24px;max-height:none}}
 @media(max-width:800px){.ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ngrid{gap:6px}.post p{display:none}}
 </style>
@@ -162,6 +174,7 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
   <div class="head"><h2 data-t="s_news">News</h2><p><a class="cap" href="https://www.instagram.com/rafiq.shahverdiyev/" target="_blank" rel="noopener" data-t="b_ig">Follow on Instagram</a></p></div>
   <div class="ngrid" id="newsList"></div>
 </div></section>
+<dialog id="postDlg" aria-label="Instagram post"><button class="x" type="button" aria-label="Close">×</button><div class="pd"><div class="pi"><img id="pdImg" alt=""></div><div class="pt"><span class="cap" id="pdDate" style="color:var(--mute)"></span><p id="pdText"></p><a class="pl cap" id="pdLink" href="#" target="_blank" rel="noopener">View on Instagram</a></div></div></dialog>
 
 <style>
 .contact{background:var(--ink);color:var(--bg);padding:clamp(64px,10vw,140px) 0 40px}
@@ -228,10 +241,13 @@ function cap(c){if(!c)return"";const parts=c.split(/🇦🇿|\n\s*[—-]{1,2}\s*
 function renderNews(){
   const el=document.getElementById("newsList");
   if(!NEWS.length){el.innerHTML=`<p class="note">${esc(tx("nonews"))}</p>`;return}
-  el.innerHTML=NEWS.slice(0,6).map(p=>{const img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;return `<a class="post" href="${esc(p.permalink)}" target="_blank" rel="noopener"><div class="img"><img loading="lazy" src="${esc(img)}" alt=""></div><p>${esc(cap(p.caption||""))}</p></a>`}).join("");
+  el.innerHTML=NEWS.slice(0,6).map((p,i)=>{const img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;return `<a class="post" data-i="${i}" href="${esc(p.permalink)}" target="_blank" rel="noopener"><div class="img"><img loading="lazy" src="${esc(img)}" alt="${esc(cap(p.caption||"").slice(0,100))}"></div><p>${esc(cap(p.caption||""))}</p></a>`}).join("");
 }
 document.getElementById("lang").addEventListener("click",()=>{lang=lang==="en"?"az":"en";render()});
 document.getElementById("moreBtn").addEventListener("click",()=>{all=!all;render()});
+const postDlg=document.getElementById("postDlg");
+document.getElementById("newsList").addEventListener("click",e=>{const a=e.target.closest(".post");if(!a||!postDlg||!postDlg.showModal)return;const p=NEWS[+a.dataset.i];if(!p)return;e.preventDefault();const z=p.sizes||{};document.getElementById("pdImg").src=(z.large&&z.large.mediaUrl)||(z.medium&&z.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;document.getElementById("pdText").textContent=cap(p.caption||"");document.getElementById("pdDate").textContent=p.timestamp?new Date(p.timestamp).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";document.getElementById("pdLink").href=p.permalink;postDlg.showModal()});
+if(postDlg)postDlg.addEventListener("click",e=>{if(e.target===postDlg||e.target.closest(".x"))postDlg.close()});
 render();
 if(S.news_feed){fetch(S.news_feed).then(r=>r.json()).then(d=>{NEWS=Array.isArray(d)?d:(d.posts||[]);renderNews()}).catch(()=>{})}
 }
