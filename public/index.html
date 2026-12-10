@@ -119,12 +119,18 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 .row .tag{display:inline-block;margin-right:10px;color:var(--ink)}
 .more{all:unset;cursor:pointer;margin-top:26px;border:1px solid var(--ink);border-radius:999px;padding:12px 22px}
 .more:hover{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.tab{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--mute)}
+.tab span{margin-left:6px;opacity:.6}
+.tab:hover{border-color:var(--ink);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:800px){.sec .head{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row .m{grid-column:1/-1;order:3}.row .d{order:4}}
 </style>
 <section class="sec" id="work"><div class="wrap">
   <div class="head"><h2 data-t="s_work">Selected work</h2><p data-t="s_proj_p"></p></div>
+  <div class="tabs" id="workTabs" role="tablist" aria-label="Work categories"></div>
   <div class="rows" id="workList"></div>
-  <button class="more cap" id="moreBtn" type="button"></button>
 </div></section>
 
 <section class="sec" id="boards"><div class="wrap">
@@ -217,7 +223,8 @@ const X={
  city:{en:"Baku, Azerbaijan",az:"Bakı, Azərbaycan"},
  nonews:{en:"Latest posts appear here on the live site.",az:"Son paylaşımlar canlı saytda burada görünür."}
 };
-const T=S.texts;let lang="en",all=false;
+const T=S.texts;let lang="en",all=false,cat=0;
+const CAT=[{en:"State ceremonies",az:"Dövlət mərasimləri",m:["State ceremony"]},{en:"International",az:"Beynəlxalq",m:["International"]},{en:"Media & CSR",az:"Media və KSM",m:["Media","CSR"]},{en:"Business building",az:"Biznes quruculuğu",m:["Build"]}];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tx=k=>(X[k]||T[k]||{})[lang]||"";
 const get=o=>o&&typeof o==="object"?(o[lang]||o.en||""):(o||"");
@@ -227,8 +234,8 @@ function render(){
   document.getElementById("lang").textContent=lang==="en"?"AZ":"EN";
   document.getElementById("facts").innerHTML=(S.stats||[]).map(s=>`<div><b>${esc(s.value)}</b><span>${esc(get(s.label))}</span></div>`).join("");
   const P=S.projects||[];
-  document.getElementById("workList").innerHTML=(all?P:P.slice(0,4)).map(p=>`<article class="row"><h3>${esc(get(p.title))}</h3><div class="m"><span class="tag cap">${esc(get(p.tag))}</span>${esc(get(p.meta))}</div><div class="y">${esc(get(p.date))}</div><p class="d">${esc(get(p.text))}</p></article>`).join("");
-  const mb=document.getElementById("moreBtn");mb.style.display=P.length>4?"":"none";mb.textContent=all?tx("less"):tx("more");
+  document.getElementById("workList").innerHTML=P.filter(p=>CAT[cat].m.includes((p.tag||{}).en)).map(p=>`<article class="row"><h3>${esc(get(p.title))}</h3><div class="m"><span class="tag cap">${esc(get(p.tag))}</span>${esc(get(p.meta))}</div><div class="y">${esc(get(p.date))}</div><p class="d">${esc(get(p.text))}</p></article>`).join("");
+  document.getElementById("workTabs").innerHTML=CAT.map((c,i)=>`<button type="button" role="tab" class="tab cap" aria-selected="${i===cat}" data-c="${i}">${esc(c[lang]||c.en)}<span>${P.filter(p=>c.m.includes((p.tag||{}).en)).length}</span></button>`).join("");
   const B=[...(S.boards_current||[]),...(S.boards_previous||[])];
   document.getElementById("boardList").innerHTML=B.map(b=>`<article class="row"><h3>${esc(get(b.title))}</h3><div class="m">${esc(get(b.org))}</div><div class="y">${esc(get(b.date))}</div></article>`).join("");
   document.getElementById("memList").innerHTML=(S.memberships||[]).map(m=>`<article class="row"><h3>${esc(get(m.text))}</h3><div class="m">${esc(get(m.title))}</div><div class="y">${esc(get(m.date))}</div></article>`).join("");
@@ -244,7 +251,7 @@ function renderNews(){
   el.innerHTML=NEWS.slice(0,6).map((p,i)=>{const img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;return `<a class="post" data-i="${i}" href="${esc(p.permalink)}" target="_blank" rel="noopener"><div class="img"><img loading="lazy" src="${esc(img)}" alt="${esc(cap(p.caption||"").slice(0,100))}"></div><p>${esc(cap(p.caption||""))}</p></a>`}).join("");
 }
 document.getElementById("lang").addEventListener("click",()=>{lang=lang==="en"?"az":"en";render()});
-document.getElementById("moreBtn").addEventListener("click",()=>{all=!all;render()});
+document.getElementById("workTabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cat=+b.dataset.c;render()});
 const postDlg=document.getElementById("postDlg");
 document.getElementById("newsList").addEventListener("click",e=>{const a=e.target.closest(".post");if(!a||!postDlg||!postDlg.showModal)return;const p=NEWS[+a.dataset.i];if(!p)return;e.preventDefault();const z=p.sizes||{};document.getElementById("pdImg").src=(z.large&&z.large.mediaUrl)||(z.medium&&z.medium.mediaUrl)||p.thumbnailUrl||p.mediaUrl;document.getElementById("pdText").textContent=cap(p.caption||"");document.getElementById("pdDate").textContent=p.timestamp?new Date(p.timestamp).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"";document.getElementById("pdLink").href=p.permalink;postDlg.showModal()});
 if(postDlg)postDlg.addEventListener("click",e=>{if(e.target===postDlg||e.target.closest(".x"))postDlg.close()});
