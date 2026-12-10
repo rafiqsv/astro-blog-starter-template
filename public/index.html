@@ -237,7 +237,7 @@ function render(){
   renderNews();
 }
 let NEWS=[];
-function cap(c){if(!c)return"";const parts=c.split(/🇦🇿|\n\s*[—-]{1,2}\s*\n/);return (lang==="az"&&parts[1]?parts[1]:parts[0]).trim()}
+function cap(c){if(!c)return"";const parts=c.split(/🇦🇿|\n\s*[—-]{1,2}\s*\n/);return (lang==="az"&&parts[1]?parts[1]:parts[0]).replace(/[\u{1F1E6}-\u{1F1FF}]{2}\s*/gu,"").trim()}
 function renderNews(){
   const el=document.getElementById("newsList");
   if(!NEWS.length){el.innerHTML=`<p class="note">${esc(tx("nonews"))}</p>`;return}
