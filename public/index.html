@@ -55,7 +55,7 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 <header class="nav"><div class="wrap">
   <a class="brand cap" href="#top"><i></i>Rafig Shahverdiyev</a>
   <nav class="menu cap">
-    <a href="#work" data-t="n_work">Work</a><a href="#boards" data-t="n_boards">Boards</a><a href="#about" data-t="n_about">About</a><a href="#news" data-t="n_news">News</a><a href="#contact" data-t="n_contact">Contact</a>
+    <a href="#about" data-t="n_about">About</a><a href="#work" data-t="n_work">Work</a><a href="#news" data-t="n_news">News</a><a href="#boards" data-t="n_boards">Boards</a><a href="#contact" data-t="n_contact">Contact</a>
     <button class="lang cap" id="lang" type="button" hidden>AZ</button>
   </nav>
 </div></header>
@@ -133,6 +133,12 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
   <div class="rows" id="workList"></div>
 </div></section>
 
+<section class="sec" id="news"><div class="wrap">
+  <div class="head"><h2 data-t="s_news">News</h2><p><a class="cap" href="https://www.instagram.com/rafiq.shahverdiyev/" target="_blank" rel="noopener" data-t="b_ig">Follow on Instagram</a></p></div>
+  <div class="ngrid" id="newsList"></div>
+</div></section>
+<dialog id="postDlg" aria-label="Instagram post"><button class="x" type="button" aria-label="Close">×</button><div class="pd"><div class="pi"><img id="pdImg" alt=""></div><div class="pt"><span class="cap" id="pdDate" style="color:var(--mute)"></span><p id="pdText"></p><a class="pl cap" id="pdLink" href="#" target="_blank" rel="noopener">View on Instagram</a></div></div></dialog>
+
 <section class="sec" id="boards"><div class="wrap">
   <div class="head"><h2 data-t="s_board">Board positions</h2><p data-t="s_board_p"></p></div>
   <div class="rows" id="boardList"></div>
@@ -176,11 +182,6 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 @media(max-width:800px){.ngrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.ngrid{gap:6px}.post p{display:none}}
 </style>
-<section class="sec" id="news"><div class="wrap">
-  <div class="head"><h2 data-t="s_news">News</h2><p><a class="cap" href="https://www.instagram.com/rafiq.shahverdiyev/" target="_blank" rel="noopener" data-t="b_ig">Follow on Instagram</a></p></div>
-  <div class="ngrid" id="newsList"></div>
-</div></section>
-<dialog id="postDlg" aria-label="Instagram post"><button class="x" type="button" aria-label="Close">×</button><div class="pd"><div class="pi"><img id="pdImg" alt=""></div><div class="pt"><span class="cap" id="pdDate" style="color:var(--mute)"></span><p id="pdText"></p><a class="pl cap" id="pdLink" href="#" target="_blank" rel="noopener">View on Instagram</a></div></div></dialog>
 
 <style>
 .contact{background:var(--ink);color:var(--bg);padding:clamp(64px,10vw,140px) 0 40px}
