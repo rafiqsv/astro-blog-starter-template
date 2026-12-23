@@ -117,7 +117,7 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 .sec .head p{margin:0;color:var(--mute);max-width:440px}
 .rows{border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 130px;gap:18px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
-#jobList .row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 170px}
+#jobList .row,#workList .row{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 170px}
 .row h3{margin:0;font-family:"Inter Tight",Inter,sans-serif;font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
 .row .m{color:var(--mute);font-size:15px}
 .row .y{text-align:right;white-space:nowrap;color:var(--mute);font-size:14px}
@@ -132,7 +132,7 @@ h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spa
 .tab:hover{border-color:var(--ink);color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:800px){.sec .head{grid-template-columns:1fr}.row,#jobList .row{grid-template-columns:1fr auto}.row .m{grid-column:1/-1;order:3}.row .d{order:4}}
+@media(max-width:800px){.sec .head{grid-template-columns:1fr}.row,#jobList .row,#workList .row{grid-template-columns:1fr auto}.row .m{grid-column:1/-1;order:3}.row .d{order:4}}
 </style>
 <section class="sec" id="journey"><div class="wrap">
   <div class="head"><h2 data-t="s_jour">Professional journey</h2><p data-t="s_jour_p"></p></div>
